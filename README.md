@@ -18,7 +18,7 @@ The report is `DACN_261_2352986_DinhHoangQuan.pdf`. Everything else here is what
 | `app/benchmark/` | A separate application that measures the pose engine, and the runs it produced |
 | `specs/` | One JSON file per exercise, plus the format and the sources behind the fault definitions |
 | `ml/replay.py` | Replays a recorded video through the shipped model and the shipped rules |
-| `report/` | The report: the chapters in Markdown, the LaTeX that builds them, and the figures |
+| `report/` | The figures, with the scripts that draw them, and the screen designs |
 
 Three exercises are implemented: the bodyweight squat, the push-up and the
 front plank. Six faults between them. The evaluator holds no branch on any
@@ -81,15 +81,16 @@ python ml/replay.py --video <file.mp4> --spec specs/bodyweight-squat.json
 Needs `tensorflow` and `opencv-python`. The recordings it was run against are
 not included: they are video of a person.
 
-**The report**, from `report/latex/`:
+**The figures**, from `report/figures/`:
 
 ```
-python md2tex.py
-pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
+python build.py && python render.py
 ```
 
-The chapters are written in `report/*.md` and converted; the `.tex` files
-under `report/latex/chapters/` are generated and should not be edited.
+Each figure is a Python file in `src/` that emits SVG through `kit.py`, which
+holds the one visual language they all share. `build.py` refuses a figure
+whose smallest label would print under nine points at the width the report
+sets it, or one tall enough to empty the page above it.
 
 ## What is deliberately not here
 
