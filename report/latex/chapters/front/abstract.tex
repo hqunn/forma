@@ -1,39 +1,48 @@
 \begin{preface}{Abstract}
-  Most people who train do so without anyone watching them, and the faults
-  that matter are the ones they cannot see themselves committing. A correction
-  is only useful while the repetition is still happening, which gives a system
-  about three hundred milliseconds from a fault appearing to the trainee
-  hearing about it. No surveyed product delivers spoken coaching inside that
-  window, publishes how its accuracy was evaluated, or states how a new
-  exercise is added.
+  % Restores the first-line indent that the class suppresses after the
+  % preface heading, so the front matter matches the chapters.
+  \par
+  People already spend on their health and already look for guidance through a
+  screen. In Vietnam, 72 percent of those who exercise pay for it in some form,
+  and 90 percent of those surveyed watch sport or fitness video online. They
+  walk, they run, they play sport. Lifting weights, or training with body
+  weight alone, at a gym or at home, is still how a body gets stronger, and
+  almost all of it is done with nobody watching. A personal trainer would solve
+  this, but few can afford one, and training then happens when the trainer is
+  free. Money and time are what someone with work and a family already worries
+  about.
+
+  A trainee cannot see their own faults, and those are the ones that matter. A
+  correction only helps while the repetition is still happening, which leaves a
+  system 300 milliseconds between the fault appearing and the trainee hearing
+  about it.
 
   FORMA is a mobile system that observes a trainee through the phone's camera
-  and speaks a corrective cue during the set. This first phase delivers the
-  perception and assessment path for three exercises: the bodyweight squat,
-  the push-up and the front plank. Pose estimation runs entirely on the
-  handset, movement assessment is geometric constraints declared per exercise
-  rather than a learned classifier, and feedback is a pre-authored spoken cue
-  selected by a discrete fault code with no language model in the live path.
-  An exercise is added by authoring one specification file, which a single
-  generic evaluator executes.
+  and speaks a corrective cue during the set. This report is the complete
+  software design for FORMA across both phases of the project. The first phase
+  implements and measures the core of that design, which is the path from a
+  camera frame to a spoken correction, for three exercises: the bodyweight
+  squat, the push-up and the front plank. The second phase builds the coaching
+  layer above it, and nothing it adds is on that path. Pose estimation runs on
+  the phone itself, and nothing between the camera and the spoken cue needs a
+  network. Movement assessment is geometric constraints declared per exercise,
+  not a learned classifier, and the cue is a pre-authored line selected by a
+  fault code, with no language model in the live path. An exercise is added by
+  authoring one specification file, which a single generic evaluator executes.
+  The interface is designed for a trainee who can neither look at the screen
+  nor touch it during a set, so audio is the primary output.
 
   The pose engine was chosen by measuring eight configurations of two engines
   on the target handset. The chosen configuration sustains 29.57 frames per
-  second with a 95th-percentile per-frame latency of 27 milliseconds, against
-  requirements of 22 frames per second and 65 milliseconds. Across ten
-  recorded sets totalling 9,893 frames the engine returned a pose on every
-  frame. Repetition counting was exact on all seven counting sets. Six
-  technique faults were evaluated against the recordings. Precision was 0.990
+  second against a floor of 22, and its 95th-percentile latency to the end of
+  inference is 27 milliseconds against a budget of 65 for the whole per-frame
+  path. Across ten recorded sets totalling 9,893 frames the engine returned a
+  pose on every frame. Repetition counting was exact on all seven counting
+  sets. Six technique faults were evaluated against the recordings. Precision
+  was 0.995
   on the five faults judged frame by frame, no individual fault fell below
   0.957 against a requirement of 0.90, and every scripted condition was
   detected.
-
-  Five of the six faults carry a criterion cited to published work; no
-  threshold carries a source, and the specification format records that gap in
-  its own fields rather than concealing it. The evaluation rests on one
-  subject in one session, and an independent labelling pass by a certified
-  trainer is agreed and outstanding. Both are stated as the boundary of the
-  claim rather than left to be inferred.
 
   \vspace{1em}
   \noindent\textbf{Keywords:} on-device pose estimation, movement

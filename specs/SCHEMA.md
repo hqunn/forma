@@ -23,7 +23,7 @@ fields, not the braces.
 
 | Block | Required | Purpose |
 |---|---|---|
-| `landmarks` | yes | Which of the 33 BlazePose landmarks this exercise depends on |
+| `landmarks` | yes | Which of the COCO-17 landmarks this exercise depends on |
 | `rep_driver` | yes | The single scalar signal whose extrema segment repetitions |
 | `phases` | yes | Named intervals over that signal |
 | `calibration` | no | A per-user measurement taken before the first set |
@@ -71,26 +71,34 @@ it is.
 
 ## Landmark names
 
-Symbolic throughout. The evaluator resolves them to BlazePose indices.
+Symbolic throughout. The evaluator resolves them to COCO-17 indices, in
+`Landmarks.kt`, which is the only place a specification's name becomes a
+number.
 
 | Name | Index | | Name | Index |
 |---|---|---|---|---|
-| `NOSE` | 0 | | `LEFT_KNEE` | 25 |
-| `LEFT_SHOULDER` | 11 | | `RIGHT_KNEE` | 26 |
-| `RIGHT_SHOULDER` | 12 | | `LEFT_ANKLE` | 27 |
-| `LEFT_ELBOW` | 13 | | `RIGHT_ANKLE` | 28 |
-| `RIGHT_ELBOW` | 14 | | `LEFT_HEEL` | 29 |
-| `LEFT_WRIST` | 15 | | `RIGHT_HEEL` | 30 |
-| `RIGHT_WRIST` | 16 | | `LEFT_FOOT_INDEX` | 31 |
-| `LEFT_HIP` | 23 | | `RIGHT_FOOT_INDEX` | 32 |
-| `RIGHT_HIP` | 24 | | | |
+| `NOSE` | 0 | | `LEFT_WRIST` | 9 |
+| `LEFT_EYE` | 1 | | `RIGHT_WRIST` | 10 |
+| `RIGHT_EYE` | 2 | | `LEFT_HIP` | 11 |
+| `LEFT_EAR` | 3 | | `RIGHT_HIP` | 12 |
+| `RIGHT_EAR` | 4 | | `LEFT_KNEE` | 13 |
+| `LEFT_SHOULDER` | 5 | | `RIGHT_KNEE` | 14 |
+| `RIGHT_SHOULDER` | 6 | | `LEFT_ANKLE` | 15 |
+| `LEFT_ELBOW` | 7 | | `RIGHT_ANKLE` | 16 |
+| `RIGHT_ELBOW` | 8 | | | |
 
-`LEFT_HEEL` through `RIGHT_FOOT_INDEX` have no COCO-17 equivalent. They are the
-reason 4.2 eliminated three engines before any of them was
-timed. **F1 no longer holds.** `SQ_HEEL_LIFT` was the only fault that used
-these four landmarks and it was removed on 2026-11-03, so every fault the MVP
-retains is expressible in COCO-17 and the engine decision rests on the
-measured benchmark instead.
+**This set was BlazePose-33 until 2026-11-04.** The engine measurement of that
+date put MoveNet Lightning on the GPU delegate at 27 ms against a 65 ms
+requirement, where no MediaPipe configuration came under it, and MoveNet emits
+COCO-17.
+
+**There is no heel and no foot index.** Those four landmarks exist in
+BlazePose and not here, and they were the reason 4.2 eliminated three engines
+before any of them was timed. `SQ_HEEL_LIFT` was the only fault that used
+them, it was removed on 2026-11-03 for a separate reason that 6.4.4 records,
+and every fault the MVP retains is expressible in this set. A specification
+naming one of them now fails to load, which is the intended behaviour: an
+unresolvable landmark must not become a silent null.
 
 ---
 

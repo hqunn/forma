@@ -135,8 +135,8 @@ class CuePlayer(private val context: Context) {
      * here. The cue bank's own leading silence was measured and trimmed to a
      * uniform 7 ms at generation time, so that term is known; the platform
      * term is not, and NFR-P1 measurements taken with this clock are a lower
-     * bound. Chapter 11.5 records it as such rather than letting a figure
-     * that excludes it be read as end to end.
+     * bound. 9.4.4 records it as such rather than letting a figure that
+     * excludes it be read as end to end.
      */
     fun play(asset: String): Long? {
         val id = soundIdByAsset[asset] ?: return null

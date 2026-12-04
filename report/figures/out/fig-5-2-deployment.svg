@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 730" width="640" height="730">
+  <style>
+  text { font-family: Segoe UI, Calibri, Helvetica Neue, Arial, sans-serif; fill: #16323D; }
+  .t    { font-size: 16px; }
+  .tb   { font-size: 16px; font-weight: 600; }
+  .s    { font-size: 14px; fill: #4A646F; }
+  .sb   { font-size: 14px; font-weight: 600; fill: #4A646F; }
+  .e    { font-size: 14px; fill: #4A646F; }
+  .h    { font-size: 18px; font-weight: 600; }
+  .m    { font-family: Consolas, DejaVu Sans Mono, Courier New, monospace; font-size: 13.5px; }
+  .mb   { font-family: Consolas, DejaVu Sans Mono, Courier New, monospace; font-size: 13.5px; font-weight: 600; }
+  .cap  { font-size: 14px; fill: #4A646F; font-style: italic; }
+  .box  { fill: #F2F7F9;  stroke: #16323D;    stroke-width: 1.4; }
+  .boxw { fill: #FDF0EB;  stroke: #E8663C;  stroke-width: 1.4; }
+  .boxp { fill: #FFFFFF; stroke: #16323D;    stroke-width: 1.4; }
+  .boxq { fill: #FFFFFF; stroke: #C7D6DC;   stroke-width: 1.4; }
+  .boxd { fill: none;    stroke: #4A646F;  stroke-width: 1.2; stroke-dasharray: 5 4; }
+  .boxk { fill: #16323D;   stroke: #16323D;    stroke-width: 1.4; }
+  .reg  { fill: none;    stroke: #C7D6DC;   stroke-width: 1.2; }
+  .ln   { stroke: #16323D;   stroke-width: 1.4; fill: none; }
+  .lnm  { stroke: #4A646F; stroke-width: 1.2; fill: none; }
+  .lnh  { stroke: #C7D6DC;  stroke-width: 1.2; fill: none; }
+  .lna  { stroke: #E8663C; stroke-width: 1.6; fill: none; }
+  .lnd  { stroke: #4A646F; stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+  .life { stroke: #C7D6DC;  stroke-width: 1.2; stroke-dasharray: 4 4; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#16323D"/></marker>
+    <marker id="am" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#4A646F"/></marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#E8663C"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0.5,0.8 L10,5 L0.5,9.2" fill="none" stroke="#4A646F" stroke-width="1.5"/></marker>
+    <marker id="tri" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0.5,0.6 L10,5 L0.5,9.4 z" fill="#FFFFFF" stroke="#16323D" stroke-width="1.2"/></marker>
+  </defs>
+  <rect x="0" y="0" width="640" height="730" fill="#FFFFFF"/>
+  <rect x="16" y="36" width="608" height="476" rx="3" class="boxp"/>
+  <text x="32" y="60" class="s" text-anchor="start">«device»</text>
+  <text x="32" y="80" class="tb" text-anchor="start">Android handset  ·  Galaxy Z Flip5</text>
+  <text x="32" y="100" class="s" text-anchor="start">Snapdragon 8 Gen 2, 8 GB. The target device of 4.1.</text>
+  <rect x="40" y="120" width="560" height="296" rx="3" class="boxq"/>
+  <text x="54" y="142" class="s" text-anchor="start">«execution environment»</text>
+  <text x="54" y="162" class="tb" text-anchor="start">Android runtime</text>
+  <rect x="60" y="178" width="520" height="200" rx="3" class="box"/>
+  <text x="74" y="200" class="s" text-anchor="start">«artifact»</text>
+  <text x="74" y="220" class="tb" text-anchor="start">forma.apk</text>
+  <line x1="60" y1="234" x2="580" y2="234" class="lnh"/>
+  <text x="82" y="254" class="mb" text-anchor="start">movenet.tflite</text>
+  <text x="270" y="254" class="s" text-anchor="start">the pose model, 5.8 MB</text>
+  <text x="82" y="286" class="mb" text-anchor="start">3 × exercise .json</text>
+  <text x="270" y="286" class="s" text-anchor="start">the specifications of Chapter 6</text>
+  <text x="82" y="318" class="mb" text-anchor="start">6 × cue .wav</text>
+  <text x="270" y="318" class="s" text-anchor="start">one clip per fault, pre-rendered</text>
+  <text x="82" y="350" class="mb" text-anchor="start">:app  ·  :assessment</text>
+  <text x="270" y="350" class="s" text-anchor="start">the two modules of 5.4</text>
+  <text x="74" y="400" class="e" text-anchor="start">Nothing on this list is fetched. A first run needs no network.</text>
+  <rect x="40" y="432" width="560" height="74" rx="3" class="boxp"/>
+  <text x="54" y="456" class="s" text-anchor="start">«artifact»</text>
+  <text x="54" y="478" class="tb" text-anchor="start">session records  ·  application-private storage</text>
+  <text x="54" y="498" class="s" text-anchor="start">One JSON file per set. No frame, no landmark.</text>
+  <rect x="16" y="538" width="608" height="176" rx="3" class="boxp"/>
+  <text x="32" y="562" class="s" text-anchor="start">«device»</text>
+  <text x="32" y="582" class="tb" text-anchor="start">FORMA server</text>
+  <text x="32" y="602" class="s" text-anchor="start">A single service. Specified, not built in this phase.</text>
+  <rect x="40" y="622" width="272" height="76" rx="3" class="box"/>
+  <text x="54" y="646" class="s" text-anchor="start">«artifact»</text>
+  <text x="54" y="668" class="tb" text-anchor="start">FastAPI service</text>
+  <text x="54" y="688" class="s" text-anchor="start">accounts, profile, history</text>
+  <rect x="328" y="622" width="272" height="76" rx="3" class="box"/>
+  <text x="342" y="646" class="s" text-anchor="start">«artifact»</text>
+  <text x="342" y="668" class="tb" text-anchor="start">SQLite</text>
+  <text x="342" y="688" class="s" text-anchor="start">the session store</text>
+  <line x1="320" y1="506" x2="320" y2="538" class="lnd" marker-end="url(#a)"/>
+  <text x="306" y="530" class="sb" text-anchor="end">HTTPS, between sets only</text>
+
+</svg>

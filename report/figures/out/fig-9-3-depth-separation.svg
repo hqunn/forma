@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <style>
+  text { font-family: Segoe UI, Calibri, Helvetica Neue, Arial, sans-serif; fill: #16323D; }
+  .t    { font-size: 16px; }
+  .tb   { font-size: 16px; font-weight: 600; }
+  .s    { font-size: 14px; fill: #4A646F; }
+  .sb   { font-size: 14px; font-weight: 600; fill: #4A646F; }
+  .e    { font-size: 14px; fill: #4A646F; }
+  .h    { font-size: 18px; font-weight: 600; }
+  .m    { font-family: Consolas, DejaVu Sans Mono, Courier New, monospace; font-size: 13.5px; }
+  .mb   { font-family: Consolas, DejaVu Sans Mono, Courier New, monospace; font-size: 13.5px; font-weight: 600; }
+  .cap  { font-size: 14px; fill: #4A646F; font-style: italic; }
+  .box  { fill: #F2F7F9;  stroke: #16323D;    stroke-width: 1.4; }
+  .boxw { fill: #FDF0EB;  stroke: #E8663C;  stroke-width: 1.4; }
+  .boxp { fill: #FFFFFF; stroke: #16323D;    stroke-width: 1.4; }
+  .boxq { fill: #FFFFFF; stroke: #C7D6DC;   stroke-width: 1.4; }
+  .boxd { fill: none;    stroke: #4A646F;  stroke-width: 1.2; stroke-dasharray: 5 4; }
+  .boxk { fill: #16323D;   stroke: #16323D;    stroke-width: 1.4; }
+  .reg  { fill: none;    stroke: #C7D6DC;   stroke-width: 1.2; }
+  .ln   { stroke: #16323D;   stroke-width: 1.4; fill: none; }
+  .lnm  { stroke: #4A646F; stroke-width: 1.2; fill: none; }
+  .lnh  { stroke: #C7D6DC;  stroke-width: 1.2; fill: none; }
+  .lna  { stroke: #E8663C; stroke-width: 1.6; fill: none; }
+  .lnd  { stroke: #4A646F; stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+  .life { stroke: #C7D6DC;  stroke-width: 1.2; stroke-dasharray: 4 4; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#16323D"/></marker>
+    <marker id="am" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#4A646F"/></marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#E8663C"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0.5,0.8 L10,5 L0.5,9.2" fill="none" stroke="#4A646F" stroke-width="1.5"/></marker>
+    <marker id="tri" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0.5,0.6 L10,5 L0.5,9.4 z" fill="#FFFFFF" stroke="#16323D" stroke-width="1.2"/></marker>
+  </defs>
+  <rect x="0" y="0" width="640" height="480" fill="#FFFFFF"/>
+  <text x="2" y="46" class="tb" text-anchor="start">Measured hip height above the knee, per repetition</text>
+  <text x="2" y="68" class="s" text-anchor="start">Normalised image units. Higher is deeper.</text>
+  <line x1="112" y1="362.7" x2="608" y2="362.7" class="lnh"/>
+  <text x="102" y="366.7" class="s" text-anchor="end">-0.12</text>
+  <line x1="112" y1="301.7" x2="608" y2="301.7" class="lnh"/>
+  <text x="102" y="305.7" class="s" text-anchor="end">-0.08</text>
+  <line x1="112" y1="240.6" x2="608" y2="240.6" class="lnh"/>
+  <text x="102" y="244.6" class="s" text-anchor="end">-0.04</text>
+  <line x1="112" y1="179.6" x2="608" y2="179.6" class="lnh"/>
+  <text x="102" y="183.6" class="s" text-anchor="end">0.00</text>
+  <line x1="112" y1="118.5" x2="608" y2="118.5" class="lnh"/>
+  <text x="102" y="122.5" class="s" text-anchor="end">0.04</text>
+  <line x1="112" y1="88" x2="112" y2="378" class="lnh"/>
+  <line x1="112" y1="378" x2="608" y2="378" class="lnh"/>
+  <rect x="112" y="161.5" width="496" height="144.8" fill="#F2F7F9"/>
+  <line x1="112" y1="161.5" x2="608" y2="161.5" class="lnh"/>
+  <line x1="112" y1="306.2" x2="608" y2="306.2" class="lnh"/>
+  <line x1="588" y1="161.5" x2="588" y2="306.2" class="lnm" marker-start="url(#am)" marker-end="url(#am)"/>
+  <text x="576" y="225.83947368421053" class="sb" text-anchor="end">0.095</text>
+  <text x="576" y="243.83947368421053" class="s" text-anchor="end">with nothing in it</text>
+  <line x1="112" y1="211.5" x2="608" y2="211.5" class="lna" stroke-dasharray="6 4"/>
+  <text x="126" y="202.47894736842105" class="sb" text-anchor="start" style="fill:#E8663C">threshold, -0.0209</text>
+  <circle cx="158.0" cy="152.8" r="5.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="202.9" cy="154.8" r="5.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="247.8" cy="133.1" r="5.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="292.7" cy="121.5" r="5.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="337.6" cy="155.2" r="5.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="382.4" cy="151.7" r="5.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="427.3" cy="161.5" r="5.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="472.2" cy="142.2" r="5.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="517.1" cy="139.1" r="5.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="562.0" cy="123.6" r="5.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <path d="M158.0 328.0 L163.7 333.7 L158.0 339.4 L152.3 333.7 z" fill="#FFFFFF" stroke="#E8663C" stroke-width="1.6"/>
+  <path d="M202.9 318.9 L208.6 324.6 L202.9 330.3 L197.2 324.6 z" fill="#FFFFFF" stroke="#E8663C" stroke-width="1.6"/>
+  <path d="M247.8 316.9 L253.5 322.6 L247.8 328.3 L242.1 322.6 z" fill="#FFFFFF" stroke="#E8663C" stroke-width="1.6"/>
+  <path d="M292.7 300.5 L298.4 306.2 L292.7 311.9 L287.0 306.2 z" fill="#FFFFFF" stroke="#E8663C" stroke-width="1.6"/>
+  <path d="M337.6 331.6 L343.3 337.3 L337.6 343.0 L331.9 337.3 z" fill="#FFFFFF" stroke="#E8663C" stroke-width="1.6"/>
+  <path d="M382.4 327.8 L388.1 333.5 L382.4 339.2 L376.7 333.5 z" fill="#FFFFFF" stroke="#E8663C" stroke-width="1.6"/>
+  <path d="M427.3 328.3 L433.0 334.0 L427.3 339.7 L421.6 334.0 z" fill="#FFFFFF" stroke="#E8663C" stroke-width="1.6"/>
+  <path d="M472.2 332.5 L477.9 338.2 L472.2 343.9 L466.5 338.2 z" fill="#FFFFFF" stroke="#E8663C" stroke-width="1.6"/>
+  <path d="M517.1 345.1 L522.8 350.8 L517.1 356.5 L511.4 350.8 z" fill="#FFFFFF" stroke="#E8663C" stroke-width="1.6"/>
+  <path d="M562.0 330.7 L567.7 336.4 L562.0 342.1 L556.3 336.4 z" fill="#FFFFFF" stroke="#E8663C" stroke-width="1.6"/>
+  <text x="96" y="147.18421052631578" class="tb" text-anchor="end" style="fill:#2E7D8F">clean</text>
+  <text x="96" y="165.18421052631578" class="s" text-anchor="end">10 of 10 passed</text>
+  <text x="96" y="328.65263157894736" class="tb" text-anchor="end" style="fill:#E8663C">shallow</text>
+  <text x="96" y="346.65263157894736" class="s" text-anchor="end">10 of 10 raised</text>
+  <text x="158.0" y="398" class="s" text-anchor="middle">1</text>
+  <text x="202.9" y="398" class="s" text-anchor="middle">2</text>
+  <text x="247.8" y="398" class="s" text-anchor="middle">3</text>
+  <text x="292.7" y="398" class="s" text-anchor="middle">4</text>
+  <text x="337.6" y="398" class="s" text-anchor="middle">5</text>
+  <text x="382.4" y="398" class="s" text-anchor="middle">6</text>
+  <text x="427.3" y="398" class="s" text-anchor="middle">7</text>
+  <text x="472.2" y="398" class="s" text-anchor="middle">8</text>
+  <text x="517.1" y="398" class="s" text-anchor="middle">9</text>
+  <text x="562.0" y="398" class="s" text-anchor="middle">10</text>
+  <text x="360.0" y="430" class="s" text-anchor="middle">Repetition</text>
+  <circle cx="112.0" cy="490.0" r="4.5" fill="#2E7D8F" stroke="#2E7D8F" stroke-width="1.6"/>
+  <text x="126" y="494" class="t" text-anchor="start">SQ-CLEAN, clean repetitions</text>
+  <path d="M442.0 484.8 L447.2 490.0 L442.0 495.2 L436.8 490.0 z" fill="#E8663C" stroke="#E8663C" stroke-width="1.6"/>
+  <text x="456" y="494" class="t" text-anchor="start">SQ-SHALLOW, deliberately shallow</text>
+
+</svg>

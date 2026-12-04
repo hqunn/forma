@@ -2,13 +2,19 @@
 """Figure 3.1 - Use-case diagram, Module 1: Training session.
 
 Subject of the diagram is the mobile application. Module 1 has one actor and
-no secondary actor, which is the offline property drawn rather than asserted.
+no secondary actor, which is the offline property drawn and not asserted.
 """
 import math
 from kit import *
 
 NAME = "fig-3-1-use-case-module-1"
-RX, RY = 114, 41
+
+W, H = 640, 568
+RX, RY = 96, 38
+
+MX, MY, MW, MH = 100, 62, 528, 468
+AX, AY = 48, 300
+LCX, RCX = 244, 492            # the two columns of use cases
 
 
 def rel(a, b, label, off):
@@ -36,39 +42,29 @@ def oval(c, uid, a, b=None):
 
 
 def build():
-    W, H = 960, 636
     b = ""
 
-    b += '  <rect x="208" y="64" width="694" height="512" rx="8" class="reg"/>\n'
-    b += txt(555, 92, "FORMA mobile application - Module 1: Training session",
-             "h", "middle")
+    b += (f'  <rect x="{MX}" y="{MY}" width="{MW}" height="{MH}" rx="8" '
+          f'class="reg"/>\n')
+    b += txt(MX + MW / 2, MY + 28, "Module 1: Training session", "h", "middle")
 
-    UC01 = (366, 152)
-    UC03 = (366, 322)
-    UC05 = (366, 492)
-    UC02 = (716, 176)
-    UC04 = (716, 468)
+    UC01 = (LCX, 160)
+    UC03 = (LCX, 304)
+    UC05 = (LCX, 448)
+    UC02 = (RCX, 184)
+    UC04 = (RCX, 424)
 
-    ax, ay = 110, 322
-    b += actor(ax, 282, "")
-    b += txt(ax, 392, "Trainee", "tb", "middle")
+    b += actor(AX, AY - 30, "Trainee")
 
     for c in (UC01, UC03, UC05):
-        b += assoc(ax, ay, c[0], c[1], RX, RY)
+        b += assoc(AX, AY, c[0], c[1], RX, RY)
 
-    b += rel(UC03, UC02, "«include»", -25)
-    b += rel(UC04, UC03, "«extend»", 25)
+    b += rel(UC03, UC02, "«include»", -22)
+    b += rel(UC04, UC03, "«extend»", 22)
 
     b += oval(UC01, "UC-01", "Select an exercise")
-    b += oval(UC03, "UC-03", "Perform a training set")
+    b += oval(UC03, "UC-03", "Perform a", "training set")
     b += oval(UC05, "UC-05", "End the set and", "view its summary")
     b += oval(UC02, "UC-02", "Set up for a set")
     b += oval(UC04, "UC-04", "Deliver a", "corrective cue")
-
-    b += txt(208, 608,
-             "UC-02 is reached only as part of a set, so it carries no association of "
-             "its own. UC-04 is raised by the system when a fault is", "cap")
-    b += txt(208, 626,
-             "confirmed, not requested by the trainee, so it extends UC-03 rather than "
-             "starting from the actor.", "cap")
     return svg(W, H, b)

@@ -1,5 +1,11 @@
 # Chapter 6 - Movement Assessment Design
 
+:::lead
+This chapter describes how an exercise becomes a file the system can execute.
+It covers the measurements, the segmentation of a movement into phases, the
+detection of faults, and the selection and timing of the spoken cue.
+:::
+
 ## 6.1 From Exercise to Specification
 
 An exercise is one JSON file. A single evaluator executes it, and the
@@ -14,23 +20,23 @@ evaluator holds no branch on any exercise name.
 | `rep_driver` | One scalar signal, how it is extracted, how it is smoothed, and the two bounds that segment it |
 | `phases` | The named intervals over that signal |
 | `faults` | Per fault: a code, whether it is judged every frame or once per repetition, the phases it is scoped to, the constraint, the threshold, and where that threshold came from |
-| `excluded_faults` | Deviations considered and not implemented, each with its reason |
+| `excluded_faults` | Deviations considered and left out, each with its reason |
 | `cues` | Fault code to audio asset, keyed by language |
 | `trigger` | Confidence floor, rate limits, and the order faults are spoken in |
 
 The evaluator reads the file, validates it, and refuses to load one that fails
-validation rather than loading the parts that parse. A specification that
-names a landmark the engine does not emit, a measurement function that does
-not exist, or a fault with no cue is rejected at load with the failure named,
+validation instead of loading the parts that parse. A specification that names
+a landmark the engine does not emit, a measurement function that does not
+exist, or a fault with no cue is rejected at load with the failure named,
 which is FR-23 and NFR-E3.
 
 Three things are worth drawing out about the shape of the format.
 
 **The provenance field is not optional.** A fault cannot be expressed without
 one, so the question of where a number came from is answered when the file is
-written rather than when someone asks. The field separates the taxonomy source
-from the threshold source, and those two are in very different states, which
-6.4.2 sets out.
+written, not when someone asks. The field separates the taxonomy source from
+the threshold source, and those two are in very different states, which 6.4.2
+sets out.
 
 **Exclusions are recorded in the file that defines the exercise.** A reviewer
 asking why the squat does not detect knees caving in finds the answer beside
@@ -77,11 +83,11 @@ other carries the measurement alone, and where both are the measurement is
 unavailable and the frame contributes nothing.
 
 Four of the faults normalise by `shoulder_ankle_length`, the distance from
-shoulder to ankle, so that a hip offset is expressed as a fraction of the body
-rather than in image units. A trainee standing further from the camera then
+shoulder to ankle, so that a hip offset is expressed as a fraction of the
+body, not in image units. A trainee standing further from the camera then
 produces the same number for the same deviation.
 
-### 6.2.1 The coordinate space is not isotropic, and the measurements inherit it
+### 6.2.1 Anisotropy of the Image Coordinate Space
 
 The engine returns each point as a pair in the unit square: the horizontal
 coordinate divided by frame width, the vertical divided by frame height. The
@@ -99,9 +105,9 @@ The rules divide into two groups on this.
 **Immune by construction.** Squat depth compares a hip's vertical coordinate
 to a knee's. Both terms carry the same divisor, the horizontal scale never
 enters, and the comparison is therefore exactly as true in normalised
-coordinates as in pixels. This is a property of the rule. Nothing
-corrects for it afterwards. It is one of the reasons the published criterion
-was implemented as a vertical difference and not as a thigh angle.
+coordinates as in pixels. This is a property of the rule. Nothing corrects for
+it afterwards. It is one of the reasons the published criterion was
+implemented as a vertical difference, not as a thigh angle.
 
 **Distorted, and treated accordingly.** Every angle in the system, both
 repetition drivers and the lean measurement, is read in a space where vertical
@@ -120,6 +126,15 @@ moot for the values in use, and relevant for any attempt to predict one.
 Each exercise declares one scalar signal, and everything about where the
 trainee is in the movement is derived from it.
 
+![Two measured repetitions of the squat against the two bounds that segment them](figures/out/fig-6-1-rep-driver.png)
+
+**Figure 6.1** The knee angle across two recorded repetitions, with the band between the two bounds shaded. The count advances only where the signal climbs back past the upper bound. The breaks in the line are frames on which the driver could not be measured.
+
+Figure 6.1 shows two recorded repetitions with the bounds in this table drawn
+on them. The signal spends most of each repetition far from both, and the
+frames where the decision is actually close are the few at each turning
+point.
+
 **Table 6.4** The repetition driver and its bounds, per exercise
 
 | | Driver | Smoothing | Enters at | Completes at | Bounds |
@@ -128,29 +143,29 @@ trainee is in the movement is derived from it.
 | Push-up | Elbow angle, shoulder-elbow-wrist | median, 3 frames | 120 deg | 135 deg | 0.6 to 6 s |
 | Plank | Shoulder-hip line from vertical | median, 5 frames | 65 deg | 50 deg | 3 to 600 s |
 
-**Two bounds rather than one, because one bound chatters.** A single threshold
+**Two bounds, not one, because one bound chatters.** A single threshold
 crossed by a noisy signal produces a burst of openings and closings around the
 crossing point. Separating the entry from the exit means the signal has to
 travel a declared distance before the state changes again, and the distance is
 the hysteresis band.
 
-**The median filter removes spikes without lagging a ramp.** A mean would
-drag the measurement toward an outlier rather than discarding it, which
-matters most at the turning points where the phase decision is made. The
-plank uses a five-frame window because it has no fast transition to preserve
-and benefits from the extra rejection.
+**The median filter removes spikes without lagging a ramp.** A mean would drag
+the measurement toward an outlier instead of discarding it, which matters most
+at the turning points where the phase decision is made. The plank uses a
+five-frame window because it has no fast transition to preserve and benefits
+from the extra rejection.
 
 **The duration bounds reject segments that are not repetitions.** A movement
-faster than the lower bound is a twitch in the signal rather than a
-repetition; one slower than the upper bound is a trainee who stopped
-mid-movement. Neither is counted, and neither is reported as a fault.
+faster than the lower bound is a twitch in the signal, not a repetition; one
+slower than the upper bound is a trainee who stopped mid-movement. Neither is
+counted, and neither is reported as a fault.
 
 The phases are named intervals over the same signal. The squat and push-up
 both declare four, standing or top, descent, bottom and ascent; the plank
 declares two, out and holding. Faults are scoped to phases by name, which is
 what keeps a depth rule from firing while the trainee is standing up.
 
-### 6.3.1 A hold is the same machine with one comparison reversed
+### 6.3.1 The Hold Segmenter
 
 A plank is not a special case in the evaluator. It is the same segmenter with
 the entry comparison inverted: the segment is entered when the driver rises
@@ -161,11 +176,11 @@ repetitions; the plank declares `reports: duration` and reports seconds. This
 is the one scoring mode the format carries beyond counting, and 4.6.1 records
 it as one of the two features the three exercises cost.
 
-Duration accumulates continuously rather than at the end of the hold, so a
-trainee who ends the set while still in position gets the time they actually
-held rather than zero.
+Duration accumulates continuously, not at the end of the hold, so a trainee
+who ends the set while still in position gets the time they actually held
+instead of zero.
 
-### 6.3.2 Bounds taken from the engine, not from anatomy
+### 6.3.2 Origin of the Segmentation Bounds
 
 The completion bound is the most fragile number in the three files, and it is
 worth being explicit about why.
@@ -186,8 +201,8 @@ the faulted form, and the set that most needs counting is the set that miscounts
 
 Both bounds are now set from the recordings: the lowest top observed across
 every set of that exercise, with a margin below it. The entry bound is held
-high rather than lowered with it, so that the descent window the lean rule is
-scoped to keeps its length.
+high instead of being lowered with it, so that the descent window the lean
+rule is scoped to keeps its length.
 
 The durable answer is a completion rule measured from where each repetition
 started, instead of against a fixed angle. Such a rule would adapt to the
@@ -215,20 +230,28 @@ Three frames suits a squat, where the phase a fault is scoped to lasts under a
 second. Thirty, one full second, suits the plank, where nothing is moving and
 a fault that is real will still be there a second later. The number comes
 from the recordings, not from preference. Across a clean plank, the sag
-measurement drifts past its edge for a longest unbroken run of 22 frames. A
-deliberate fault runs 267. A window of 30 rejects the drift with eight frames
-in hand.
+measurement drifts past its edge for a longest unbroken run of 22 frames. In
+the set that performs the fault, the same measurement runs 279. A window of 30
+rejects the drift with eight frames in hand.
+
+![The longest drift in a clean hold, against the window and against a real fault](figures/out/fig-6-2-confirmation.png)
+
+**Figure 6.2** Above, the worst case in the clean recording: the measurement sits on its own threshold and crosses it for twenty-two consecutive frames. Below, where the window of thirty sits between that drift and the run a deliberate fault produces.
+
+Figure 6.2 puts that drift beside the window and beside the run a real fault
+produces. The clean measurement is not far from its threshold; it is sitting
+on it, and what separates the two cases is how long each stays across.
 
 A second would not be acceptable in a squat and is here. 3.4.1 derives the
 response budget from a repetition's descent, where a late cue describes a
 repetition that is already over. A hold has no repetition to miss, so a second
 spent making sure costs the trainee nothing.
 
-### 6.4.1 Every repetition is judged on its own
+### 6.4.1 Per-Repetition Judgement
 
-One fault in the set describes a repetition as a whole rather than an instant
-within it, and it is the clearest case of the kind: a squat is not shallow at
-a particular frame, the squat was shallow.
+One fault in the set describes a repetition as a whole, not an instant within
+it, and it is the clearest case of the kind: a squat is not shallow at a
+particular frame, the squat was shallow.
 
 The natural implementation tracks the most violating value seen so far and
 reports it at the end. It is correct for a deviation that can appear at any
@@ -250,7 +273,7 @@ the samples are ranked and the n-th best is taken as the repetition's value,
 compared once, recorded against that repetition number, and the buffer is
 emptied.
 
-Two details of the second mode carry weight. Taking the n-th best rather than
+Two details of the second mode carry weight. Taking the n-th best instead of
 the single best is the noise guard, the same job the streak does for a
 continuous fault, done by ranking instead of by consecutiveness. And sampling
 the whole repetition, instead of only its extreme, makes the verdict
@@ -260,10 +283,10 @@ bottom of a squat whenever the ankle leaves the frame.
 Emptying the buffer at the boundary is what makes repetition six's verdict
 ignorant of repetition five.
 
-### 6.4.2 Where the thresholds come from, and where they do not
+### 6.4.2 Provenance of the Thresholds
 
 Three kinds of number appear in the files, and the specification distinguishes
-them in its own fields rather than in prose.
+them in its own fields, not in prose.
 
 **A published criterion, implemented literally.** The Functional Movement
 Screen defines adequate squat depth as the femur below horizontal, which is
@@ -293,7 +316,7 @@ reader to discover. Every source located for this project establishes that a
 deviation is a fault and gives an observable condition for recognising it.
 None gives the quantity at which the fault begins.
 
-### 6.4.3 Neutral is not zero
+### 6.4.3 The Neutral Reference
 
 A body the trainee held straight does not measure zero offset from its own
 shoulder-to-ankle line. It measured **-0.030 in the plank and -0.010 in the
@@ -307,7 +330,7 @@ pike was three times the more sensitive of the two and fired on correct form.
 
 The four edges are now placed against the measured neutral.
 
-**Table 6.6** The hip bands, placed against the measured neutral rather than against zero
+**Table 6.6** The hip bands, placed against the measured neutral, not against zero
 
 | | Measured neutral | Sag edge | Pike edge | Distance either side |
 |---|---|---|---|---|
@@ -317,10 +340,10 @@ The four edges are now placed against the measured neutral.
 Both exercises are now symmetric about the neutral that was actually measured,
 which is what the symmetric-about-zero band had been trying to achieve. The
 numbers differ between the two exercises because the neutral does, and that
-difference is a property of the two body positions rather than an
-inconsistency between the files.
+difference is a property of the two body positions, not an inconsistency
+between the files.
 
-### 6.4.4 Four faults were considered and excluded
+### 6.4.4 Excluded Faults
 
 **Table 6.7** Four faults considered and excluded, with the reason for each
 
@@ -328,21 +351,55 @@ inconsistency between the files.
 |---|---|
 | `SQ_KNEE_VALGUS` | Knee separation is a frontal-plane measurement and the squat declares a side view, where the two knees project onto nearly the same point |
 | `PU_ELBOW_FLARE` | The angle between the upper arm and the torso is measured about the long axis of the body, which needs a frontal or overhead view |
-| `SQ_HEEL_LIFT` | A spoken cue cannot correct it, because heels rising is in most cases an ankle mobility limit rather than a choice |
+| `SQ_HEEL_LIFT` | A spoken cue cannot correct it, because heels rising is in most cases an ankle mobility limit, not a choice |
 | `PL_HEAD_DROP` | Observable, and no source consulted defines neck position as a fault at a stated magnitude |
 
 The first two share a principle with each other and with the declared camera
 view. A geometric constraint is evaluated on the projected image, and a
-measurement taken along the axis the camera is looking down is not available at
-any accuracy. The engine still returns a position for the occluded side, but
-it is an inference, and a threshold applied to an inference is a detector that
-fires at random. Both were removed rather than approximated.
+measurement taken along the axis the camera is looking down is not available
+at any accuracy. The engine still returns a position for the occluded side,
+but it is an inference, and a threshold applied to an inference is a detector
+that fires at random. Both were removed, not approximated.
 
 `PL_HEAD_DROP` is excluded for the opposite reason to the first three. It is
 perfectly observable in the declared view. No expert-annotated taxonomy
 located for this project defines it as a fault with a criterion, and inventing
 a head angle and calling it a standard is the one thing the provenance rule
 exists to prevent.
+
+### 6.4.5 Replacement of a Rule by a Learned Evaluator
+
+The registration anticipated a model trained to classify technique faults, and
+4.5 records why this phase did not build one. What this phase does provide is
+the seam that lets the next one, or the one after it, put a learned evaluator
+behind a fault code without disturbing anything above it.
+
+A fault is declared in the specification and decided by an evaluator. The
+declaration is what the rest of the system sees: the code, the phase it is
+scoped to, the confirmation window, the cue, and the provenance. The evaluator
+is what turns a frame into a verdict. Nothing outside 6.2 and 6.4 reads how a
+verdict was reached.
+
+**A learned evaluator has to supply three things to sit in that seam.** A
+verdict per frame or per repetition, in the same form the geometric evaluator
+returns. A value, because the record in 7.5 stores the value measured against
+each threshold and a record without one cannot be read back or explained. And
+a bound to compare that value against, because FR-26 requires a set to carry
+what judged it and 9.4.3 is computed from exactly those values.
+
+**What it cannot supply is the provenance.** NFR-E4 makes the provenance block
+part of the format: a fault without a published criterion and a stated
+derivation of its threshold fails validation. A geometric rule satisfies that
+by citing a criterion and the measurement the threshold came from. A learned
+evaluator's equivalent is the dataset it was trained on and the labelling
+protocol behind it, which is a different kind of entry and would need the
+format to accept one. That is the real cost of the substitution, and it is
+larger than the model.
+
+The seam is therefore honest but narrow. The cue path, the trigger policy, the
+record and the interface are all unaffected by how a verdict is reached. The
+specification format is not, and a project that wants a learned evaluator
+should expect to extend 6.4.2 before it extends the evaluator.
 
 ## 6.5 Cue Selection and Timing
 
@@ -361,10 +418,10 @@ suppress, and which can never create a cue that the evaluator did not raise.
 | Cooldown before a repeat counts as new | 10 s | 8 s | not applicable | How long a fault must be gone to start the count again |
 
 When two faults are live in the same repetition, the specification's priority
-order decides which is spoken and the other is recorded and not voiced. The
-order puts loading before range of motion: in the push-up and the plank, sag
-is spoken before pike, because sag loads the lumbar spine while piking only
-makes the hold easier.
+order decides which is spoken and the other is recorded and stays unspoken.
+The order puts loading before range of motion: in the push-up and the plank,
+sag is spoken before pike, because sag loads the lumbar spine while piking
+only makes the hold easier.
 
 **The plank is paced differently, and the reason is the exercise.** A counting
 exercise supplies its own rhythm: the fault clears at the top of every
@@ -372,7 +429,7 @@ repetition, the trainee gets a natural moment to act, and the caps keep the
 set from becoming a lecture. A plank supplies none of that, so it is told to
 keep correcting: one second of confirmation, a cue, a two second cooldown, and
 another cue while the fault is still there. Both ceilings are declared as none
-rather than as a large number, because the intent is no ceiling rather than a
+instead of as a large number, because the intent is no ceiling at all, not a
 generous one. 3.4.5 records what this costs and leaves the judgement open.
 
 **The debounce is zero in the two counting exercises deliberately.** It
@@ -387,7 +444,7 @@ and they are what actually stop the system talking too much.
 which nothing is said is the expected result of a set performed correctly, and
 nothing in the design treats it as a missing result.
 
-### 6.5.1 The confidence floor is the failure that costs a whole session
+### 6.5.1 The Confidence Floor
 
 Of everything in the trigger policy, the confidence floor is the control that
 can silence the system completely while leaving every other indicator healthy.
@@ -411,28 +468,33 @@ worse at the bottom of a squat, which is the one phase the depth fault is
 evaluated in. A floor chosen from a standing measurement is therefore too
 strict where it is actually applied.
 
-## 6.6 Extending to a New Exercise
+## 6.6 Extension to a New Exercise
 
 The procedure, end to end.
 
 1. **Choose the camera view**, and establish which faults it can observe. This
-   is first because it bounds everything after it, and 4.5.3 explains why it
-   is one decision with the fault set rather than two.
-2. **Locate the taxonomy.** A fault enters the set because a published source
-   names it and gives an observable condition. The specification cannot
-   express it otherwise.
-3. **Author the file.** Landmarks, framing, driver, phases, faults, cues,
-   trigger.
-4. **Record clips and set the thresholds.** Correct execution and the fault
-   performed deliberately, replayed offline through the shipped model, which
-   is the procedure 9.3 describes.
-5. **Write and render the cues**, one per fault, each a single imperative
-   phrase of five words or fewer.
-6. **Validate**, which happens at load and in the test suite the moment the
-   file is added.
+is first because it bounds everything after it, and 4.5.3 explains why it is
+one decision with the fault set, not two. 2. **Take the fault from practice,
+then locate the taxonomy.** A fault enters the set because a practitioner
+names it as one of the common ones for that exercise, and it stays because a
+published source also names it and gives an observable condition. The
+specification cannot express it otherwise. 3. **Author the file.** Landmarks,
+framing, driver, phases, faults, cues, trigger. 4. **Record clips and set the
+thresholds.** Correct execution and the fault performed deliberately, replayed
+offline through the shipped model, which is the procedure 9.3 describes. 5.
+**Write and render the cues**, one per fault, each a single imperative phrase
+of five words or fewer. 6. **Validate**, which happens at load and in the test
+suite the moment the file is added.
 
 Steps 1, 2, 4 and 5 are the work. Step 3 is the one the extensibility claim is
 about, and the claim is deliberately narrow: no application code changes, once
 the measurement vocabulary the exercise needs and the movement category it
 belongs to are already supported. 4.6.1 states it at that size and says what
 the three exercises in this phase cost.
+
+:::lead
+This chapter has shown one evaluator driven by three specification files, with
+the measurement vocabulary, the phase machine and the fault bands set out in
+full. Where a threshold came from a recording, not from a published source,
+the chapter says so.
+:::

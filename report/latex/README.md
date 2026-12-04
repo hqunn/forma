@@ -102,9 +102,11 @@ three figures were redrawn and the built PDF went on showing the old ones,
 because nobody remembered to copy them. The looking happens at render time
 now, where the output names every file it wrote.
 
-The two UI assets, `forma-brand.png` and `forma-screens.png`, are exported
-from Figma into `docs/assets/ui/` and still have to be copied here by hand
-after a re-export.
+The screen sheets Chapter 8 prints are built by `figures/sheets.py` from one
+PNG per artboard, exported from Figma at twice scale. That script writes them
+into `docs/assets/ui/` and copies them here in the same run, for the reason
+above. `forma-brand.png` is exported from Figma into `docs/assets/ui/` and
+still has to be copied here by hand after a re-export.
 
 The Markdown references `fig-*.png` and `md2tex.py` rewrites the extension to
 `.pdf` during conversion, so the submitted PDF carries vector figures and

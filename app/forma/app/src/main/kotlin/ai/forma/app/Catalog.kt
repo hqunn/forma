@@ -31,20 +31,27 @@ data class ExerciseEntry(
      *
      * Keyed by the specification's id, and the only place in the client that
      * has to know an exercise by name. A picture cannot be generated from a
-     * measurement rule, so this is where the data-driven claim stops: a new
-     * specification without one here gets the squat's, which is wrong but
-     * not broken, and the alternative is a blank space.
+     * measurement rule, so this is where the data-driven claim stops, and
+     * FR-19 AC3 names the boundary rather than leaving it to be found.
+     *
+     * Null where there is no photograph of that exercise. Showing another
+     * exercise's picture instead would be the product guessing, which is the
+     * one thing FR-27 says it does not do, and a trainee reading a squat
+     * photograph above a lunge is worse served than one reading none. The
+     * screen builds its row with `listOfNotNull`, so an absence costs the
+     * illustration and nothing else.
      *
      * These replaced line drawings. The drawings were built to show the line
      * each rule measures against, which is a good thing for a diagram to do
      * and not what somebody about to train wants to look at.
      */
     @get:DrawableRes
-    val figure: Int
+    val figure: Int?
         get() = when (spec.id) {
+            "bodyweight-squat" -> R.drawable.fig_squat
             "push-up" -> R.drawable.fig_pushup
             "plank" -> R.drawable.fig_plank
-            else -> R.drawable.fig_squat
+            else -> null
         }
 
     /**
@@ -69,9 +76,9 @@ data class ExerciseEntry(
      */
     val figureCredit: String?
         get() = when (spec.id) {
-            "push-up" -> null
+            "bodyweight-squat" -> "Photo: Matt Moloney, StockSnap (CC0)"
             "plank" -> "Photo: nenadstojkovicart, Flickr (CC BY 2.0)"
-            else -> "Photo: Matt Moloney, StockSnap (CC0)"
+            else -> null
         }
 
     /**
@@ -112,31 +119,43 @@ object GuidePrefs {
 }
 
 object Catalog {
-    /**
-     * The assets to offer. This list is the one place an exercise is named,
-     * and it names a file rather than a movement: nothing here knows what a
-     * squat is.
-     */
-    private val ASSETS = listOf(
-        "bodyweight-squat.json",
-        "push-up.json",
-        "plank.json",
-    )
-
     private var cache: List<ExerciseEntry>? = null
 
+    /**
+     * Every exercise specification the build put in the assets.
+     *
+     * Nothing here names an exercise, which is what FR-19 AC1 requires. The
+     * assets root is `docs/specs` as the build file wires it, so a
+     * specification authored there is offered on the next build with nothing
+     * else touched and no list to remember.
+     *
+     * Files that are not exercise specifications sit in the same directory.
+     * They are excluded by failing to load rather than by a list kept here:
+     * `SpecLoader` rejects anything without the eight blocks, which is the
+     * same check that keeps a malformed specification away from a trainee.
+     * Using it for both means there is one definition of what an exercise
+     * file is, and it is the one the evaluator enforces.
+     *
+     * The order is read from the specifications too. Counted movements come
+     * before holds and each group is alphabetical, which is a property of
+     * what the exercises are rather than of the order someone listed them in.
+     */
     fun load(context: Context): List<ExerciseEntry> {
         cache?.let { return it }
-        val out = ASSETS.mapNotNull { asset ->
-            try {
-                val text = context.assets.open(asset).bufferedReader().use { it.readText() }
-                ExerciseEntry(asset, SpecLoader.load(text))
-            } catch (_: Exception) {
-                // A file that will not load is not offered. It would fail at
-                // the same point a moment later with less explanation.
-                null
+        val out = (context.assets.list("") ?: emptyArray())
+            .filter { it.endsWith(".json") }
+            .mapNotNull { asset ->
+                try {
+                    val text = context.assets.open(asset).bufferedReader().use { it.readText() }
+                    ExerciseEntry(asset, SpecLoader.load(text))
+                } catch (_: Exception) {
+                    // Not an exercise specification, or one that will not
+                    // load. Either way it is not offered, and it would fail
+                    // at the same point a moment later with less explanation.
+                    null
+                }
             }
-        }
+            .sortedWith(compareBy({ it.isHold }, { it.displayName }))
         cache = out
         return out
     }

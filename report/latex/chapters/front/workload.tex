@@ -1,24 +1,31 @@
 \begin{preface}{Workload}
   % This is a solo project. The template's multi-student table is reduced
-  % to one row rather than removed, because the faculty template expects
+  % to one row instead of removed, because the faculty template expects
   % this section to exist.
   \begin{table}[h]
     \centering
+    % Caption above the table, and numbered 0.1 because this section comes
+    % before Chapter 1. Both were asked for on 25/11.
+    \caption{The division of work on this project}
     \renewcommand{\arraystretch}{1.4}
     % The template ships 4.2/2.4/6.2/2.4cm, which overflows the text block
-    % by 27pt. Tasks narrowed by 1cm so the table fits the page.
-    \begin{tabular}{|p{4.2cm}|p{2.4cm}|p{5.2cm}|p{2.4cm}|}
+    % by 27pt. The centimetre comes off Student Name, which holds
+    % one short name, so Tasks keeps the width the template gave it. Tasks
+    % is set ragged right as well: justified, three of its lines stretched
+    % their spaces and broke a word, which reads as a fault in a four-word
+    % bullet.
+    \begin{tabular}{|p{3.2cm}|p{2.4cm}|>{\raggedright\arraybackslash}p{6.2cm}|p{2.4cm}|}
       \hline
       \textbf{Student Name} & \textbf{Student ID} & \textbf{Tasks} & \textbf{Contribution} \\
       \hline
       Dinh Hoang Quan & 2352986 &
         - Problem definition and scope \newline
         - Market and technology survey \newline
-        - Design decisions and architecture \newline
+        - Design decisions, architecture \newline
         - Movement assessment design \newline
         - Mobile client implementation \newline
         - UI/UX design and prototype \newline
-        - Testing, measurement and evaluation \newline
+        - Testing, measurement, evaluation \newline
         - Report
         & 100\% \\
       \hline

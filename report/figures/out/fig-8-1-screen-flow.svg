@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 646" width="640" height="646">
   <style>
   text { font-family: Segoe UI, Calibri, Helvetica Neue, Arial, sans-serif; fill: #16323D; }
-  .t    { font-size: 15px; }
-  .tb   { font-size: 15px; font-weight: 600; }
-  .s    { font-size: 12.5px; fill: #4A646F; }
-  .sb   { font-size: 12.5px; font-weight: 600; fill: #4A646F; }
-  .e    { font-size: 12.5px; fill: #4A646F; }
-  .h    { font-size: 16px; font-weight: 600; }
-  .m    { font-family: Consolas, DejaVu Sans Mono, Courier New, monospace; font-size: 12.5px; }
-  .mb   { font-family: Consolas, DejaVu Sans Mono, Courier New, monospace; font-size: 12.5px; font-weight: 600; }
-  .cap  { font-size: 12.5px; fill: #4A646F; font-style: italic; }
+  .t    { font-size: 16px; }
+  .tb   { font-size: 16px; font-weight: 600; }
+  .s    { font-size: 14px; fill: #4A646F; }
+  .sb   { font-size: 14px; font-weight: 600; fill: #4A646F; }
+  .e    { font-size: 14px; fill: #4A646F; }
+  .h    { font-size: 18px; font-weight: 600; }
+  .m    { font-family: Consolas, DejaVu Sans Mono, Courier New, monospace; font-size: 13.5px; }
+  .mb   { font-family: Consolas, DejaVu Sans Mono, Courier New, monospace; font-size: 13.5px; font-weight: 600; }
+  .cap  { font-size: 14px; fill: #4A646F; font-style: italic; }
   .box  { fill: #F2F7F9;  stroke: #16323D;    stroke-width: 1.4; }
   .boxw { fill: #FDF0EB;  stroke: #E8663C;  stroke-width: 1.4; }
   .boxp { fill: #FFFFFF; stroke: #16323D;    stroke-width: 1.4; }
@@ -31,56 +31,91 @@
     <marker id="ao" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0.5,0.8 L10,5 L0.5,9.2" fill="none" stroke="#4A646F" stroke-width="1.5"/></marker>
     <marker id="tri" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0.5,0.6 L10,5 L0.5,9.4 z" fill="#FFFFFF" stroke="#16323D" stroke-width="1.2"/></marker>
   </defs>
-  <rect x="0" y="0" width="1200" height="630" fill="#FFFFFF"/>
-  <rect x="60" y="120" width="170" height="70" rx="4" class="boxp"/>
-  <text x="145.0" y="148" class="sb" text-anchor="middle">S1</text>
-  <text x="145.0" y="170" class="tb" text-anchor="middle">Home</text>
-  <rect x="280" y="120" width="170" height="70" rx="4" class="boxp"/>
-  <text x="365.0" y="148" class="sb" text-anchor="middle">S2</text>
-  <text x="365.0" y="170" class="tb" text-anchor="middle">Exercise selection</text>
-  <rect x="500" y="120" width="170" height="70" rx="4" class="boxk"/>
-  <text x="585.0" y="148" class="sb" text-anchor="middle" fill="#9FD3DE">S3</text>
-  <text x="585.0" y="170" class="tb" text-anchor="middle" fill="#FFFFFF">Set-up</text>
-  <rect x="720" y="120" width="170" height="70" rx="4" class="boxk"/>
-  <text x="805.0" y="148" class="sb" text-anchor="middle" fill="#9FD3DE">S4</text>
-  <text x="805.0" y="170" class="tb" text-anchor="middle" fill="#FFFFFF">Live session</text>
-  <rect x="940" y="120" width="170" height="70" rx="4" class="boxk"/>
-  <text x="1025.0" y="148" class="sb" text-anchor="middle" fill="#9FD3DE">S5</text>
-  <text x="1025.0" y="170" class="tb" text-anchor="middle" fill="#FFFFFF">Set summary</text>
-  <line x1="230" y1="155" x2="280" y2="155" class="ln" marker-end="url(#a)"/>
-  <line x1="450" y1="155" x2="500" y2="155" class="ln" marker-end="url(#a)"/>
-  <line x1="670" y1="155" x2="720" y2="155" class="ln" marker-end="url(#a)"/>
-  <line x1="890" y1="155" x2="940" y2="155" class="ln" marker-end="url(#a)"/>
-  <text x="255" y="146" class="e" text-anchor="middle">Start</text>
-  <path d="M500,180 H472 V218 H650 V194" class="lnm" marker-end="url(#am)"/>
-  <text x="660" y="214" class="e" text-anchor="start">How to do this - the guide, over the set-up screen</text>
-  <path d="M1025,190 V252 H590 V194" class="lna" marker-end="url(#aa)"/>
-  <text x="800" y="270" class="e" text-anchor="middle">Repeat set - straight back to set-up</text>
-  <path d="M1025,120 V66 H145 V116" class="lnm" marker-end="url(#am)"/>
-  <text x="580" y="58" class="e" text-anchor="middle">Finish</text>
-  <rect x="280" y="380" width="170" height="70" rx="4" class="boxp"/>
-  <text x="365.0" y="408" class="sb" text-anchor="middle">S6</text>
-  <text x="365.0" y="430" class="tb" text-anchor="middle">Session history</text>
-  <rect x="500" y="380" width="170" height="70" rx="4" class="boxp"/>
-  <text x="585.0" y="408" class="sb" text-anchor="middle">S7</text>
-  <text x="585.0" y="430" class="tb" text-anchor="middle">Session detail</text>
-  <rect x="720" y="380" width="170" height="70" rx="4" class="boxp"/>
-  <text x="805.0" y="408" class="sb" text-anchor="middle">S8</text>
-  <text x="805.0" y="430" class="tb" text-anchor="middle">Fault detail</text>
-  <line x1="450" y1="415" x2="500" y2="415" class="ln" marker-end="url(#a)"/>
-  <line x1="670" y1="415" x2="720" y2="415" class="ln" marker-end="url(#a)"/>
-  <rect x="60" y="380" width="170" height="70" rx="4" class="boxp"/>
-  <text x="145.0" y="408" class="sb" text-anchor="middle">S9</text>
-  <text x="145.0" y="430" class="tb" text-anchor="middle">Settings</text>
-  <line x1="110" y1="190" x2="110" y2="380" class="lnm" marker-end="url(#am)"/>
-  <text x="122" y="300" class="e" text-anchor="start">Settings</text>
-  <path d="M230,165 H254 V415 H278" class="lnm" marker-end="url(#am)"/>
-  <text x="262" y="356" class="e" text-anchor="start">History</text>
-  <path d="M190,190 V330 H585 V376" class="lna" marker-end="url(#aa)"/>
-  <text x="600" y="326" class="e" text-anchor="start">Last session - straight to the set just finished</text>
-  <text x="60" y="500" class="tb" text-anchor="start">S3 to S5 are the training path:</text>
-  <text x="336" y="500" class="s" text-anchor="start">a dark surface, read in the upper half of the display from across a room. The rest are ordinary light screens used at arm's length.</text>
-  <text x="60" y="560" class="cap" text-anchor="start">Every route into a set passes through S3, which advises on framing without blocking. After a set the shortest path is back to S3 rather than</text>
-  <text x="60" y="582" class="cap" text-anchor="start">Home, because the common case is another set of the same exercise and the user is still across the room. Home opens the last set in one tap.</text>
+  <rect x="0" y="0" width="640" height="646" fill="#FFFFFF"/>
+  <rect x="28" y="56" width="130" height="66" rx="4" class="boxp"/>
+  <text x="93.0" y="78" class="sb" text-anchor="middle">S10</text>
+  <text x="93.0" y="100" class="tb" text-anchor="middle">Camera</text>
+  <text x="93.0" y="118" class="tb" text-anchor="middle">permission</text>
+  <rect x="172" y="56" width="130" height="66" rx="4" class="boxp"/>
+  <text x="237.0" y="78" class="sb" text-anchor="middle">S1</text>
+  <text x="237.0" y="102" class="tb" text-anchor="middle">Home</text>
+  <rect x="316" y="56" width="130" height="66" rx="4" class="boxp"/>
+  <text x="381.0" y="78" class="sb" text-anchor="middle">S2</text>
+  <text x="381.0" y="100" class="tb" text-anchor="middle">Exercise</text>
+  <text x="381.0" y="118" class="tb" text-anchor="middle">selection</text>
+  <rect x="460" y="56" width="130" height="66" rx="4" class="boxk"/>
+  <text x="525.0" y="78" class="sb" text-anchor="middle" style="fill:#9FD3DE">S3</text>
+  <text x="525.0" y="102" class="tb" text-anchor="middle" style="fill:#FFFFFF">Set-up</text>
+  <rect x="460" y="148" width="130" height="66" rx="4" class="boxk"/>
+  <text x="525.0" y="170" class="sb" text-anchor="middle" style="fill:#9FD3DE">S4</text>
+  <text x="525.0" y="194" class="tb" text-anchor="middle" style="fill:#FFFFFF">Live session</text>
+  <rect x="460" y="240" width="130" height="66" rx="4" class="boxk"/>
+  <text x="525.0" y="262" class="sb" text-anchor="middle" style="fill:#9FD3DE">S5</text>
+  <text x="525.0" y="286" class="tb" text-anchor="middle" style="fill:#FFFFFF">Set summary</text>
+  <rect x="316" y="148" width="130" height="66" rx="4" class="boxp"/>
+  <text x="381.0" y="170" class="sb" text-anchor="middle">S11</text>
+  <text x="381.0" y="192" class="tb" text-anchor="middle">Specification</text>
+  <text x="381.0" y="210" class="tb" text-anchor="middle">error</text>
+  <line x1="158" y1="89" x2="172" y2="89" class="ln" marker-end="url(#a)"/>
+  <line x1="302" y1="89" x2="316" y2="89" class="ln" marker-end="url(#a)"/>
+  <line x1="446" y1="89" x2="460" y2="89" class="ln" marker-end="url(#a)"/>
+  <line x1="525.0" y1="122" x2="525.0" y2="148" class="ln" marker-end="url(#a)"/>
+  <line x1="525.0" y1="214" x2="525.0" y2="240" class="ln" marker-end="url(#a)"/>
+  <line x1="381.0" y1="122" x2="381.0" y2="148" class="ln" marker-end="url(#a)"/>
+  <path d="M 460 273 H 453 V 102 H 460" class="lna" marker-end="url(#aa)"/>
+  <text x="446" y="274" class="sb" text-anchor="end">Repeat set</text>
+  <path d="M 590 273 H 614 V 40 H 237.0 V 56" class="lnm" marker-end="url(#am)"/>
+  <text x="600" y="34" class="s" text-anchor="end">Finish</text>
+  <rect x="28" y="332" width="130" height="66" rx="4" class="boxp"/>
+  <text x="93.0" y="354" class="sb" text-anchor="middle">S6</text>
+  <text x="93.0" y="376" class="tb" text-anchor="middle">Session</text>
+  <text x="93.0" y="394" class="tb" text-anchor="middle">history</text>
+  <rect x="172" y="332" width="130" height="66" rx="4" class="boxp"/>
+  <text x="237.0" y="354" class="sb" text-anchor="middle">S7</text>
+  <text x="237.0" y="378" class="tb" text-anchor="middle">Session detail</text>
+  <rect x="316" y="332" width="130" height="66" rx="4" class="boxp"/>
+  <text x="381.0" y="354" class="sb" text-anchor="middle">S8</text>
+  <text x="381.0" y="378" class="tb" text-anchor="middle">Fault detail</text>
+  <line x1="158" y1="365" x2="172" y2="365" class="ln" marker-end="url(#a)"/>
+  <line x1="302" y1="365" x2="316" y2="365" class="ln" marker-end="url(#a)"/>
+  <path d="M 190 122 V 312 H 93.0 V 332" class="lnm" marker-end="url(#am)"/>
+  <text x="182" y="270" class="s" text-anchor="end">History</text>
+  <line x1="237" y1="122" x2="237" y2="332" class="lna" marker-end="url(#aa)"/>
+  <text x="249" y="270" class="sb" text-anchor="start">Last session</text>
+  <rect x="28" y="424" width="130" height="66" rx="4" class="boxp"/>
+  <text x="93.0" y="446" class="sb" text-anchor="middle">S9</text>
+  <text x="93.0" y="470" class="tb" text-anchor="middle">Settings</text>
+  <rect x="172" y="424" width="130" height="66" rx="4" class="boxp"/>
+  <text x="237.0" y="446" class="sb" text-anchor="middle">S12</text>
+  <text x="237.0" y="470" class="tb" text-anchor="middle">Welcome</text>
+  <rect x="316" y="424" width="130" height="66" rx="4" class="boxp"/>
+  <text x="381.0" y="446" class="sb" text-anchor="middle">S13</text>
+  <text x="381.0" y="470" class="tb" text-anchor="middle">Sign in</text>
+  <rect x="460" y="424" width="130" height="66" rx="4" class="boxp"/>
+  <text x="525.0" y="446" class="sb" text-anchor="middle">S14</text>
+  <text x="525.0" y="468" class="tb" text-anchor="middle">Create</text>
+  <text x="525.0" y="486" class="tb" text-anchor="middle">account</text>
+  <rect x="28" y="516" width="130" height="66" rx="4" class="boxp"/>
+  <text x="93.0" y="538" class="sb" text-anchor="middle">S17</text>
+  <text x="93.0" y="562" class="tb" text-anchor="middle">Account</text>
+  <rect x="316" y="516" width="130" height="66" rx="4" class="boxp"/>
+  <text x="381.0" y="538" class="sb" text-anchor="middle">S15</text>
+  <text x="381.0" y="560" class="tb" text-anchor="middle">Forgot</text>
+  <text x="381.0" y="578" class="tb" text-anchor="middle">password</text>
+  <rect x="460" y="516" width="130" height="66" rx="4" class="boxp"/>
+  <text x="525.0" y="538" class="sb" text-anchor="middle">S16</text>
+  <text x="525.0" y="560" class="tb" text-anchor="middle">Set a new</text>
+  <text x="525.0" y="578" class="tb" text-anchor="middle">password</text>
+  <path d="M 210 122 V 136 H 14 V 457 H 28" class="lnm" marker-end="url(#am)"/>
+  <text x="22" y="270" class="s" text-anchor="start">Settings</text>
+  <line x1="158" y1="457" x2="172" y2="457" class="ln" marker-end="url(#a)"/>
+  <line x1="302" y1="457" x2="316" y2="457" class="ln" marker-end="url(#a)"/>
+  <path d="M 302 440 V 408 H 525.0 V 424" class="ln" marker-end="url(#a)"/>
+  <line x1="381.0" y1="490" x2="381.0" y2="516" class="ln" marker-end="url(#a)"/>
+  <line x1="446" y1="549" x2="460" y2="549" class="ln" marker-end="url(#a)"/>
+  <line x1="93.0" y1="490" x2="93.0" y2="516" class="ln" marker-end="url(#a)"/>
+  <text x="103.0" y="510" class="s" text-anchor="start">signed in</text>
+  <text x="14" y="606" class="e" text-anchor="start">S3 to S5 are the training path: a dark surface, read in the upper half of the display from</text>
+  <text x="14" y="626" class="e" text-anchor="start">across a room. The guide opens over S3 and closes back onto it. Every other screen is light.</text>
 
 </svg>

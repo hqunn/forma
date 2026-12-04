@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 728" width="640" height="728">
+  <style>
+  text { font-family: Segoe UI, Calibri, Helvetica Neue, Arial, sans-serif; fill: #16323D; }
+  .t    { font-size: 16px; }
+  .tb   { font-size: 16px; font-weight: 600; }
+  .s    { font-size: 14px; fill: #4A646F; }
+  .sb   { font-size: 14px; font-weight: 600; fill: #4A646F; }
+  .e    { font-size: 14px; fill: #4A646F; }
+  .h    { font-size: 18px; font-weight: 600; }
+  .m    { font-family: Consolas, DejaVu Sans Mono, Courier New, monospace; font-size: 13.5px; }
+  .mb   { font-family: Consolas, DejaVu Sans Mono, Courier New, monospace; font-size: 13.5px; font-weight: 600; }
+  .cap  { font-size: 14px; fill: #4A646F; font-style: italic; }
+  .box  { fill: #F2F7F9;  stroke: #16323D;    stroke-width: 1.4; }
+  .boxw { fill: #FDF0EB;  stroke: #E8663C;  stroke-width: 1.4; }
+  .boxp { fill: #FFFFFF; stroke: #16323D;    stroke-width: 1.4; }
+  .boxq { fill: #FFFFFF; stroke: #C7D6DC;   stroke-width: 1.4; }
+  .boxd { fill: none;    stroke: #4A646F;  stroke-width: 1.2; stroke-dasharray: 5 4; }
+  .boxk { fill: #16323D;   stroke: #16323D;    stroke-width: 1.4; }
+  .reg  { fill: none;    stroke: #C7D6DC;   stroke-width: 1.2; }
+  .ln   { stroke: #16323D;   stroke-width: 1.4; fill: none; }
+  .lnm  { stroke: #4A646F; stroke-width: 1.2; fill: none; }
+  .lnh  { stroke: #C7D6DC;  stroke-width: 1.2; fill: none; }
+  .lna  { stroke: #E8663C; stroke-width: 1.6; fill: none; }
+  .lnd  { stroke: #4A646F; stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+  .life { stroke: #C7D6DC;  stroke-width: 1.2; stroke-dasharray: 4 4; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#16323D"/></marker>
+    <marker id="am" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#4A646F"/></marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#E8663C"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0.5,0.8 L10,5 L0.5,9.2" fill="none" stroke="#4A646F" stroke-width="1.5"/></marker>
+    <marker id="tri" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0.5,0.6 L10,5 L0.5,9.4 z" fill="#FFFFFF" stroke="#16323D" stroke-width="1.2"/></marker>
+  </defs>
+  <rect x="0" y="0" width="640" height="728" fill="#FFFFFF"/>
+  <rect x="24" y="40" width="330" height="252" class="box"/>
+  <text x="189.0" y="60" class="s" text-anchor="middle">«document»</text>
+  <text x="189.0" y="82" class="tb" text-anchor="middle">SessionRecord</text>
+  <line x1="24" y1="92" x2="354" y2="92" stroke="#16323D" stroke-width="1.2"/>
+  <text x="36" y="116" class="m" text-anchor="start">record_id</text>
+  <text x="36" y="136" class="m" text-anchor="start">written, started_at, ended_at</text>
+  <text x="36" y="156" class="m" text-anchor="start">duration_s</text>
+  <text x="36" y="176" class="m" text-anchor="start">exercise, spec_id</text>
+  <text x="36" y="196" class="m" text-anchor="start">spec_version</text>
+  <text x="36" y="216" class="m" text-anchor="start">reps  |  hold_s</text>
+  <text x="36" y="236" class="m" text-anchor="start">reps_with_fault, cues_spoken</text>
+  <text x="36" y="256" class="m" text-anchor="start">suppressed : map&lt;reason, count&gt;</text>
+  <text x="36" y="276" class="m" text-anchor="start">pose_rate, fps</text>
+  <text x="24" y="26" class="s" text-anchor="start">One JSON file per set</text>
+  <rect x="28" y="181" width="322" height="20" rx="3" fill="#FDF0EB"/>
+  <text x="36" y="196" class="mb" text-anchor="start" style="fill:#E8663C">spec_version</text>
+  <line x1="354" y1="191" x2="380" y2="191" class="lna" marker-end="url(#a)"/>
+  <text x="390" y="184" class="sb" text-anchor="start" style="fill:#E8663C">what makes an old</text>
+  <text x="390" y="202" class="s" text-anchor="start">record readable after</text>
+  <text x="390" y="220" class="s" text-anchor="start">a threshold moves</text>
+  <path d="M189.0 292 V 304 H 161" class="ln"/>
+  <path d="M189.0 292 V 304 H 479" class="ln"/>
+  <path d="M320 304 V 482 H 161" class="ln"/>
+  <path d="M320 304 V 482 H 479" class="ln"/>
+  <rect x="16.0" y="332" width="290" height="134" class="boxp"/>
+  <text x="161.0" y="355" class="tb" text-anchor="middle">RepetitionRow</text>
+  <line x1="16.0" y1="366" x2="306.0" y2="366" stroke="#16323D" stroke-width="1.2"/>
+  <text x="28.0" y="390" class="m" text-anchor="start">rep</text>
+  <text x="28.0" y="410" class="m" text-anchor="start">raised : [code]</text>
+  <text x="28.0" y="430" class="m" text-anchor="start">extremes : map&lt;code,</text>
+  <text x="28.0" y="450" class="m" text-anchor="start">  value&gt;</text>
+  <path d="M161 305.0 L170.0 316 L161 327.0 L152.0 316 z" class="boxk"/>
+  <line x1="161" y1="327" x2="161" y2="332" class="ln"/>
+  <text x="177" y="321" class="sb" text-anchor="start">1..*</text>
+  <text x="217" y="321" class="mb" text-anchor="start">reps_detail</text>
+  <rect x="334.0" y="332" width="290" height="134" class="boxp"/>
+  <text x="479.0" y="355" class="tb" text-anchor="middle">FaultEntry</text>
+  <line x1="334.0" y1="366" x2="624.0" y2="366" stroke="#16323D" stroke-width="1.2"/>
+  <text x="346.0" y="390" class="m" text-anchor="start">code, rep, phase</text>
+  <text x="346.0" y="410" class="m" text-anchor="start">since_ms</text>
+  <text x="346.0" y="430" class="m" text-anchor="start">value, threshold</text>
+  <text x="346.0" y="450" class="m" text-anchor="start">declared, mirrored</text>
+  <path d="M479 305.0 L488.0 316 L479 327.0 L470.0 316 z" class="boxk"/>
+  <line x1="479" y1="327" x2="479" y2="332" class="ln"/>
+  <text x="495" y="321" class="sb" text-anchor="start">0..*</text>
+  <text x="535" y="321" class="mb" text-anchor="start">faults</text>
+  <rect x="16.0" y="510" width="290" height="134" class="boxp"/>
+  <text x="161.0" y="533" class="tb" text-anchor="middle">CueEntry</text>
+  <line x1="16.0" y1="544" x2="306.0" y2="544" stroke="#16323D" stroke-width="1.2"/>
+  <text x="28.0" y="568" class="m" text-anchor="start">code</text>
+  <text x="28.0" y="588" class="m" text-anchor="start">confirmed_ms</text>
+  <text x="28.0" y="608" class="m" text-anchor="start">selected_ms</text>
+  <text x="28.0" y="628" class="m" text-anchor="start">dispatched_ms, total_ms</text>
+  <path d="M161 483.0 L170.0 494 L161 505.0 L152.0 494 z" class="boxk"/>
+  <line x1="161" y1="505" x2="161" y2="510" class="ln"/>
+  <text x="177" y="499" class="sb" text-anchor="start">0..*</text>
+  <text x="217" y="499" class="mb" text-anchor="start">cues</text>
+  <rect x="334.0" y="510" width="290" height="134" class="boxp"/>
+  <text x="479.0" y="533" class="tb" text-anchor="middle">MeasuredRange</text>
+  <line x1="334.0" y1="544" x2="624.0" y2="544" stroke="#16323D" stroke-width="1.2"/>
+  <text x="346.0" y="568" class="m" text-anchor="start">code</text>
+  <text x="346.0" y="588" class="m" text-anchor="start">min, max, threshold</text>
+  <text x="346.0" y="608" class="m" text-anchor="start">measured_frames</text>
+  <text x="346.0" y="628" class="m" text-anchor="start">unmeasured_frames</text>
+  <path d="M479 483.0 L488.0 494 L479 505.0 L470.0 494 z" class="boxk"/>
+  <line x1="479" y1="505" x2="479" y2="510" class="ln"/>
+  <text x="495" y="499" class="sb" text-anchor="start">0..*</text>
+  <text x="535" y="499" class="mb" text-anchor="start">measured</text>
+  <text x="24" y="670" class="h" text-anchor="start">What this structure cannot hold</text>
+  <text x="24" y="698" class="e" text-anchor="start">No frame, no still image, no landmark sequence, and no derived geometry beyond</text>
+  <text x="24" y="718" class="e" text-anchor="start">the values measured against each threshold. That is NFR-S2.</text>
+
+</svg>

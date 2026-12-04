@@ -1,0 +1,52 @@
+% NOT INCLUDED IN THE REPORT. The decision of 2026-12-04 was to keep
+% the List of Abbreviations and nothing beside it. The file is kept
+% because its 29 definitions were taken from Chapters 5, 6 and 7 and
+% checked against them. Adding \include{chapters/front/glossary} to
+% main.tex after the abbreviations line brings it back.
+% This page is not wrapped in the class's preface environment, which opens
+% with \stretch glue to centre a front-matter item that fits on one page.
+% The glossary runs to two, and the stretch left the title alone at the foot
+% of an empty page. The heading is set here instead, the same way preface
+% sets it, and the list starts underneath it like the list of tables.
+\clearpage
+\thispagestyle{plain}
+{\noindent\bfseries\Huge Glossary}
+\phantomsection\addcontentsline{toc}{chapter}{Glossary}
+\markboth{Glossary}{Glossary}
+\vspace{2\baselineskip}
+
+\begingroup
+  \small
+  \noindent\begin{longtable}{@{}p{0.24\linewidth}p{0.72\linewidth}@{}}
+    assessment library & Turns landmarks into verdicts. A module with no Android dependency, so the same code runs on the handset and in the replay harness \\[1.5pt]
+    catalogue & The server's list of exercises a device can fetch. Designed in this phase, built in the second \\[1.5pt]
+    confidence floor & The trigger policy's control over speech. A confirmed fault is spoken only where the model's per-landmark scores clear a declared value \\[1.5pt]
+    confirmation window & How many consecutive frames a fault condition must hold before the fault is raised. Three, which 3.4.1 derives \\[1.5pt]
+    continuous fault & A fault judged on every frame whose phase is in the fault's declared list. Compare per-repetition fault \\[1.5pt]
+    cue & The spoken line played when a fault is confirmed. It is a pre-rendered audio asset chosen by fault code, never generated text \\[1.5pt]
+    evaluator & The one component that executes a specification. It holds no branch on any exercise name \\[1.5pt]
+    fault & A declared deviation from correct form, carrying a code, a measurement, the phases it is scoped to, a threshold and that threshold's source \\[1.5pt]
+    fault code & The identifier that keys a fault to its cue and its description, for example \texttt{PL\_HIP\_SAG} \\[1.5pt]
+    framing & The camera placement an exercise assumes. It is checked before the set and reported to the trainee, not enforced \\[1.5pt]
+    guard & The component the second phase puts between the generator and the trainee. No generated text reaches the trainee without passing it \\[1.5pt]
+    hold & An exercise scored by duration instead of repetitions. The front plank is the one in this phase \\[1.5pt]
+    hysteresis bounds & The two values on the repetition driver that it must cross for a repetition to be entered and completed. Two stop a signal resting on the line from counting repeatedly \\[1.5pt]
+    landmark & A named body point the pose model returns, with an image coordinate and a confidence. Also called a keypoint \\[1.5pt]
+    measured neutral & The value a measurement takes in correct form, measured from recordings instead of assumed to be zero. The hip bands are placed against it \\[1.5pt]
+    per-repetition fault & A fault judged once at the end of a repetition, from the ranked samples of the whole repetition rather than any single frame \\[1.5pt]
+    phase & A named interval of a movement over the repetition driver, such as the descent of a squat. A fault is scoped to the phases it can occur in \\[1.5pt]
+    pose estimation & Inferring the positions of body landmarks from an image. It runs on the handset, on every frame \\[1.5pt]
+    presence floor & The gate where the model's output is adapted. A landmark whose score falls below it is marked unreadable before assessment sees it \\[1.5pt]
+    provenance & The recorded source of a threshold or a taxonomy. The field is required, so where a number came from is answered when the file is written \\[1.5pt]
+    repetition driver & The one scalar signal per exercise from which everything about where the trainee is in the movement is derived \\[1.5pt]
+    replay harness & Runs a recorded video through the shipped model with the handset's floors, smoothing and rules, and writes a verdict comparable against a known answer \\[1.5pt]
+    retrieval corpus & The indexed source material the second phase draws its answers from. Where nothing is retrieved, no answer is given \\[1.5pt]
+    set & One continuous run of an exercise, from start to end. A set produces one record \\[1.5pt]
+    set record & What is written when a set ends: the count, the faults raised and the values measured against their thresholds. It holds no frame and no landmark \\[1.5pt]
+    specification & The file defining one exercise: its landmarks, framing, repetition driver, phases, faults, cues and trigger policy. Adding an exercise means authoring one \\[1.5pt]
+    streak & The running count of consecutive violating frames behind a continuous fault. Any frame that does not violate resets it \\[1.5pt]
+    trigger policy & The rules deciding whether a confirmed fault is spoken: the confidence floor, the rate limits, and the order faults are spoken in. It can only suppress \\[1.5pt]
+    visibility floor & The gate inside assessment. A measurement needing a landmark below it is not taken, and the fault it feeds goes unmeasured rather than judged on a partial view \\
+  \end{longtable}
+\endgroup
+\clearpage

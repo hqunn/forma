@@ -5,8 +5,8 @@
     <!--
       CAMERA is the only permission this application ships with.
 
-      There is deliberately no INTERNET permission. Chapter 6's deployment
-      view argues that the privacy claim in 1.2 is enforced by the platform
+      There is deliberately no INTERNET permission. The deployment view in 5.3
+      argues that the privacy requirements in 3.4.4 are enforced by the platform
       rather than asserted in prose: an application without the permission
       cannot open a socket, whatever its code says, and that is checkable by
       anyone with the APK in under a minute. Adding INTERNET here would
@@ -31,7 +31,7 @@
       to batch data and upload it. It brought a backend-discovery service, a
       JobScheduler service and an alarm receiver with it.
 
-      Removing them here is what makes the claim in 1.2 true of the artefact
+      Removing them here is what makes the claim in 3.4.4 true of the artefact
       rather than of this file. The manifest merger is the only place it can
       be done, because the permission is not ours to leave out.
 

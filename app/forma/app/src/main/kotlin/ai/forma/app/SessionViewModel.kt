@@ -73,11 +73,11 @@ data class CueLatency(
      * Confirmation to audio dispatch.
      *
      * **This is not the whole of NFR-P1.** Two terms sit outside it: the
-     * `min_frames` confirmation window before [confirmedMs], which 4.1
-     * allocates 169 ms to and which is measurable from the frame interval,
+     * `min_frames` confirmation window before [confirmedMs], which 3.4.1
+     * allocates 140 ms to and which is measurable from the frame interval,
      * and the platform's own path from `play()` to the first audible sample,
      * which is not observable from inside the application. A figure taken
-     * from here is a lower bound and Chapter 11.5 says so.
+     * from here is a lower bound and 9.4.4 says so.
      */
     val totalMs get() = dispatchedMs - confirmedMs
 }
@@ -491,7 +491,7 @@ class SessionViewModel : ViewModel() {
                     "  \"fps\": " + String.format(Locale.US, "%.2f", st.fps) + ",\n" +
                     "  \"note\": \"total_ms is confirmation to audio dispatch. The min_frames " +
                     "window before it and the platform path from play() to the first audible " +
-                    "sample after it are both outside these figures. 11.5 governs.\",\n" +
+                    "sample after it are both outside these figures. 9.4.4 governs.\",\n" +
                     "  \"faults_note\": \"Every fault raised, spoken or not, one entry per " +
                     "fault per repetition. 'declared' is the measurement over the landmarks " +
                     "the specification names and 'mirrored' is the same measurement over " +

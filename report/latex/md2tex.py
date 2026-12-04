@@ -58,6 +58,12 @@ def esc(text, table):
 
 BRK = "\u0000"
 
+# A forced line break inside one table cell. Written "<br>" in the markdown,
+# carried through the escaping as a sentinel, and emitted as \newline, which
+# is what a p{} column understands. It exists for the use-case scenario
+# tables, whose flow cells hold numbered steps.
+NLB = "\u0001"
+
 
 def code_tex(code):
     """Inline code, with break opportunities.
@@ -151,6 +157,11 @@ def cell_spans(s):
 
 
 def cell_width(s):
+    # A cell that forces its own line breaks is as wide as its widest line,
+    # not as wide as all of them laid end to end. Without this, one scenario
+    # flow of nine numbered steps would claim the whole table.
+    if "<br>" in s:
+        return max(cell_width(part) for part in s.split("<br>"))
     return sum(len(t) * MONO_RATIO if m else text_width(t)
                for t, m in cell_spans(s))
 
@@ -158,6 +169,7 @@ def cell_width(s):
 def token_widths(s):
     """The width of each unbreakable token in a cell."""
     out = []
+    s = s.replace("<br>", " ")
     for t, m in cell_spans(s):
         for word in t.split():
             out.append(len(word) * MONO_RATIO if m else text_width(word))
@@ -292,10 +304,17 @@ def table(block, caption=None):
         return "".join(parts)
 
     def render(r):
-        cells = [inline(soften(c)).replace(BRK, r"\allowbreak{}") for c in r]
+        cells = [inline(soften(c.replace("<br>", NLB)))
+                 .replace(BRK, r"\allowbreak{}")
+                 .replace(NLB, r"\newline ")
+                 for c in r]
         cells += [""] * (n - len(cells))
         return " & ".join(cells) + r" \\"
 
+    # A \needspace guard before the table was tried here, to stop one
+    # beginning with two body rows at the foot of a page. It was removed: it
+    # cost seven pages of whitespace and produced *more* broken tables, not
+    # fewer, because every table it pushed over landed on the next one.
     out = ["{" + size_for(n),
            r"\setlength{\LTpre}{6pt}\setlength{\LTpost}{8pt}",
            r"\begin{longtable}{%s}" % spec]
@@ -305,14 +324,37 @@ def table(block, caption=None):
     if caption:
         out.append(r"\caption{%s}\\" % inline(caption))
     out.append(r"\toprule")
+    # \endfoot prints at the bottom of a page the table runs off, and nowhere
+    # else: the final page uses \endlastfoot and a table that fits on one page
+    # uses only that. So the continuation marker goes here and appears exactly
+    # on the pages that need it, with no per-table decision to make.
+    cont = r"\multicolumn{%d}{r@{}}{\itshape(Continued)} \\" % n
     if header:
         out += [render(header[0]), r"\midrule", r"\endfirsthead",
                 r"\toprule", render(header[0]), r"\midrule", r"\endhead",
-                r"\bottomrule", r"\endfoot", r"\bottomrule", r"\endlastfoot"]
+                r"\bottomrule", cont, r"\endfoot",
+                r"\bottomrule", r"\endlastfoot"]
     else:
-        out += [r"\endfirsthead", r"\endhead", r"\bottomrule", r"\endlastfoot"]
-    for r in body:
-        out.append(render(r))
+        out += [r"\endfirsthead", r"\endhead",
+                r"\bottomrule", cont, r"\endfoot",
+                r"\bottomrule", r"\endlastfoot"]
+    # A chunk of a longtable must never be one or two rows. longtable reads
+    # \\* as a row terminator that forbids a page break after it, so
+    # marking the first two rows guarantees three rows wherever a chunk
+    # starts, and marking the penultimate row keeps the last two together.
+    # A \needspace guard was tried here first and removed: it padded
+    # pages with whitespace, while this moves the break instead.
+    last = len(body) - 1
+    for i, r in enumerate(body):
+        line = render(r)
+        # Keep the last two rows together, so a table never continues onto a
+        # page carrying a single row under a repeated header. Reserving rows
+        # at the *start* of a chunk was tried too and removed: longtable
+        # answered it by emitting a chunk with no rows at all, leaving a rule
+        # and a "(Continued)" above two thirds of an empty page.
+        if last - i == 1:
+            line = line + "*"
+        out.append(line)
     out += [r"\end{longtable}", "}"]
     return out
 
@@ -332,6 +374,43 @@ FIGCAP = re.compile(r"^\*\*Figure\s+(\d+\.\d+)\*\*\s+(.*)$")
 # reading the markdown; LaTeX numbers the table, so only the text after
 # the number is carried across.
 TABCAP = re.compile(r"^\*\*Table\s+(\d+\.\d+)\*\*\s+(.*)$")
+
+
+def table_follows(lines, i):
+    """True when the next content after line i is a table or its caption."""
+    j = i + 1
+    while j < len(lines) and not lines[j].strip():
+        j += 1
+    if j >= len(lines):
+        return False
+    t = lines[j].strip()
+    return t.startswith("|") or t.startswith("**Table ")
+
+
+def after_heading(out):
+    """True when the last thing emitted was a section heading."""
+    for ln in reversed(out):
+        if not ln.strip():
+            continue
+        return ln.startswith(r"\label{sec:") or ln.startswith(r"\label{chap:")
+    return False
+
+
+# A heading must not be the last thing on a page with the figure or table
+# it introduces overleaf, and the two need different treatment.
+#
+# A figure is set [H], so it is an ordinary box and a penalty holds it to
+# the heading: the page then breaks before the heading and the two go over
+# together.
+GLUE = r"\nopagebreak"
+# A table cannot be held that way. longtable measures its own first head
+# and foot against what is left of the page and issues \vfil\break when
+# they do not fit, long after the heading has been set. So the heading
+# asks for the room first. \needspace was the obvious tool and is not
+# used: it plants a penalty and leaves the break to be taken later, inside
+# the table, where longtable's output routine wraps it in a foot and a
+# head and leaves an empty chunk behind.
+TGLUE = r"\roomfor{9\baselineskip}"
 
 
 def convert(path):
@@ -359,12 +438,16 @@ def convert(path):
             continue
         m = HEAD_SEC.match(line)
         if m:
+            if table_follows(lines, i):
+                out.append(TGLUE)
             out += [r"\section{%s}" % inline(m.group(2)),
                     r"\label{sec:%s}" % m.group(1)]
             i += 1
             continue
         m = HEAD_SUB_N.match(line)
         if m:
+            if table_follows(lines, i):
+                out.append(TGLUE)
             out += [r"\subsection{%s}" % inline(m.group(2)),
                     r"\label{sec:%s}" % m.group(1)]
             i += 1
@@ -407,7 +490,9 @@ def convert(path):
                 if fm:
                     num, cap = fm.group(1), fm.group(2)
                     i = j
-            out += [r"\begin{figure}[htbp]", r"\centering",
+            if after_heading(out):
+                out.append(GLUE)
+            out += [r"\begin{figure}[H]", r"\centering",
                     r"\includegraphics[width=\textwidth]{%s}" % target]
             if short.strip() and short.strip() != cap.strip():
                 out.append(r"\caption[%s]{%s}" % (inline(short), inline(cap)))
@@ -416,6 +501,18 @@ def convert(path):
             if num:
                 out.append(r"\label{fig:%s}" % num)
             out += [r"\end{figure}"]
+            i += 1
+            continue
+
+        # --- raw LaTeX escape hatch ---------------------------------------
+        # A line that is exactly "<!-- tex: ... -->" emits what follows the
+        # colon verbatim. It exists for typesetting instructions that have no
+        # meaning in the markdown, such as forcing a break in the contents
+        # list so that a section heading is not left on a page without its
+        # subsections. Nothing in it is escaped, so it is LaTeX source.
+        mraw = re.match(r"^<!--\s*tex:\s*(.*?)\s*-->$", stripped)
+        if mraw:
+            out.append(mraw.group(1))
             i += 1
             continue
 
@@ -448,6 +545,33 @@ def convert(path):
                 block.append(lines[i])
                 i += 1
             out += table(block, cap)
+            continue
+
+        # --- chapter lead-in and closing --------------------------------
+        # ":::lead" ... ":::" wraps the short statement that opens a chapter
+        # and the short one that closes it. Both print in the chapterlead
+        # environment defined in main.tex: italic and indented, set apart
+        # from the body.
+        if stripped == ":::lead":
+            i += 1
+            body = []
+            while i < n and lines[i].strip() != ":::":
+                body.append(lines[i].strip())
+                i += 1
+            i += 1  # consume the closing ":::"
+            out.append(r"\begin{chapterlead}")
+            para = []
+            for b in body:
+                if b:
+                    para.append(b)
+                else:
+                    if para:
+                        out.append(inline(" ".join(para)))
+                        out.append("")
+                    para = []
+            if para:
+                out.append(inline(" ".join(para)))
+            out.append(r"\end{chapterlead}")
             continue
 
         # --- blockquote ----------------------------------------------------
@@ -540,6 +664,7 @@ def convert(path):
 # bibliography key at the same point connects the reference list to the place
 # the source is actually used, rather than leaving a list nothing points at.
 CITATIONS = [
+    ("(Temoshok et al., 2025)", "temoshok2025digitalidentity"),
     ("(Bazarevsky et al., 2020)", "bazarevsky2020blazepose"),
     ("(Chen and Yang, Stanford, 2020)", "chen2020posetrainer"),
     ("(Parmar, Gharat and Rhodin, ECCV 2022)", "parmar2022fitnessaqa"),
@@ -550,12 +675,18 @@ CITATIONS = [
     ("(Jiang et al., 2023)", "jiang2023rtmpose"),
     ("(Google MediaPipe documentation)", "google2024mediapipe"),
     ("(TensorFlow Blog, MoveNet, 2021)", "tensorflow2021movenet"),
-    ("(SensAI product review, 2026)", "sensai2026review"),
+    ("(Kemtai product site)", "kemtai2026site"),
+    ("(Kemtai developer documentation)", "kemtai2026docs"),
+    ("(Zing Coach help centre)", "zing2026languages"),
+    ("(Zing Coach partner announcement)", "zing2026nysc"),
+    ("(AiKYNETIX product site)", "aikynetix2026site"),
     ("(Q and Me consumer survey, 2021)", "qandme2021fitness"),
     ("(Q and Me retail report 2025, via CafeF)", "qandme2025retail"),
     ("(CafeF, 3 April 2026)", "cafef2026gyms"),
-    ("(Coc Coc survey, via CafeF)", "coccoc2025budget"),
+    ("(CafeF, 20 May 2026)", "cafef2026chains"),
+    (u"(Cốc Cốc survey, via CafeF)", "coccoc2025budget"),
     ("(Ken Research, via CafeF)", "kenresearch2025membership"),
+    ("(Arora et al., 2025)", "openai2025healthbench"),
 ]
 
 

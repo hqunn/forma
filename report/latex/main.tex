@@ -21,14 +21,74 @@
 \usepackage{longtable}
 \usepackage{listings}
 \usepackage[nameinlink]{cleveref}
+% A chapter's opening and closing statement runs three to six lines.
+% Split across a page boundary it leaves two of them alone on an
+% otherwise empty page, which happened to three chapters. needspace
+% moves the whole block down instead of breaking it.
+\usepackage{needspace}
+
+% Identifiers, file names and fault codes are set in a typewriter face, which
+% is what separates them from the Times body text. The default under the T5
+% encoding this class uses is cmtt, which has no bold: a \texttt inside a bold
+% lead-in silently dropped to medium weight and read as lighter than the
+% sentence around it. Latin Modern is the same design with a bold that exists.
+% Courier was the other candidate and was measured: it set three lines over
+% the margin, because it is much wider.
+\renewcommand{\ttdefault}{lmtt}
 
 \graphicspath{{graphics/}}
 
+% Every figure in this report is introduced by the sentence above it and
+% discussed by the sentence below, so none of them is a float. [H] from
+% the float package is what holds one where it was written; left to
+% drift, Figure 3.1 landed in the middle of the next subsection's prose.
+\usepackage{float}
+
+% A heading whose first content is a table must not be the last thing on
+% a page. longtable is what strands it: \LT@start adds the height of the
+% first head and the foot, compares that with what is left of the page,
+% and issues \vfil\break when it does not fit, by which time the heading
+% is already there. No penalty in front of the table can prevent that,
+% and patching \LT@start was tried and reverted.
+%
+% \needspace does prevent it, but it plants a penalty and leaves the
+% break to be taken later, which is inside the table, where longtable's
+% output routine is installed and wraps the break in a foot and a head:
+% that is where the empty table chunk on printed page 50 came from, a
+% rule and "(Continued)" with no rows above and a repeated header with
+% none below. This reads the room and breaks on the spot instead.
+\newlength{\roomleft}
+\newcommand{\roomfor}[1]{%
+  \par
+  \ifdim\pagegoal=\maxdimen\else
+    \setlength{\roomleft}{\dimexpr\pagegoal-\pagetotal\relax}%
+    % A page whose total already exceeds its goal is going to break on
+    % its own, and a second break here would strand whatever was about
+    % to start the next page.
+    \ifdim\roomleft>0pt\relax
+      \ifdim\roomleft<\dimexpr#1\relax \newpage \fi
+    \fi
+  \fi}
+
 % Sections are numbered to subsection depth, because the prose refers to
-% subsections by number. The contents list stops at section, because a
-% contents page listing every subsection is a wall.
+% subsections by number. The contents list goes to the same depth, so every
+% number the prose cites can be found from the contents page.
 \setsecnumdepth{subsection}
-\settocdepth{section}
+\settocdepth{subsection}
+
+% A chapter line alone at the foot of a contents page, with its sections
+% overleaf, happened twice: "2 Background" and "5 System Architecture".
+% book.cls penalises that break after the chapter entry and
+% encourages one before the next chapter; memoir keeps only the second
+% half. This restores the first. \cftchapterafterpnum is set inside the
+% entry's own paragraph, so \vadjust is what puts the penalty into the
+% vertical list after the line. The penalty has to forbid the break
+% rather than discourage it: the fil glue that \raggedbottom adds is
+% inserted by the output routine, after the break is chosen, so to the
+% page builder a contents page one line short is underfull and infinitely
+% bad. A finite penalty loses to that every time; 301, the value book.cls
+% uses, was tried first and moved nothing.
+\renewcommand{\cftchapterafterpnum}{\vadjust{\penalty 10000}}
 
 % Generated tables are longtable, so they break across pages instead of
 % floating away from the paragraph that introduces them.
@@ -58,6 +118,20 @@
 % the overflow it fixes.
 \def\UrlBreaks{\do\/\do\-\do\.\do\_\do\?\do\&\do\=\do\+\do\:}
 
+% Each chapter opens with a short statement of what it sets out to do and
+% closes with a short statement of what it did. Both are set apart from the
+% body in italic and indented on both sides, as asked on 25/11. The size is
+% left alone: this is the chapter's own frame and should not read as an aside.
+\newenvironment{chapterlead}%
+  {\needspace{4\baselineskip}%
+   \begin{list}{}{\setlength{\leftmargin}{1.6em}%
+                  \setlength{\rightmargin}{1.6em}%
+                  \setlength{\listparindent}{0pt}%
+                  \setlength{\topsep}{0.6\baselineskip}%
+                  \setlength{\parsep}{0.5\baselineskip}}%
+   \item[]\itshape}%
+  {\end{list}}
+
 % Block quotations: indented and set smaller, not italicised, because
 % several of them carry bold statements that italics would fight with.
 \newenvironment{quoteblock}%
@@ -68,14 +142,81 @@
    \item[]\small}%
   {\end{list}}
 
+% The class's front-matter environment opens with \vspace*{\stretch{2}}, which
+% centres a short page like the Declaration and is why that page looks right.
+% It also puts an empty centre environment between the heading and the text,
+% and a list environment ends by adding \@endparpenalty, which is -51: an
+% encouraged break. With infinite stretch above it the badness of breaking
+% there is zero, so the cost is -51 and TeX takes it in preference to filling
+% the page. The Abstract came out with its heading alone on one page and its
+% text on the next.
+%
+% The environment is restated here, identically, with that one penalty raised
+% for the length of the empty centre and a second penalty after it. Nothing
+% else changes, so the four other front-matter pages are set exactly as
+% before. The class file is the faculty's and is not edited.
+\makeatletter
+\renewenvironment{preface}[1]{%
+  \vspace*{\stretch{2}}%
+  \thispagestyle{plain}%
+  {\noindent \bfseries \Huge #1}%
+  \phantomsection\addcontentsline{toc}{chapter}{#1}%
+  \markboth{#1}{#1}%
+  \par\nobreak
+  \vskip 2\topsep
+  \nobreak
+  \@afterheading
+}{%
+  \vspace*{\stretch{5}}%
+  \clearpage
+}
+\makeatother
+
 % ---------------------------------------------------------------------
 %  Report information
 % ---------------------------------------------------------------------
-\reporttype{Specialized Project}
-\title{FORMA: An AI-Powered Personal Training System\\on Mobile Devices}
-\stumajor{Computer Science}
-\reporttime{November 2026}
+% The class labels the cover for a group project: "Supervisor(s)" and
+% "Students". This report has one author and one supervisor, and the
+% supervisor's instruction of 25/11 was that English kept in the report must
+% have its plurals right rather than hedged with "(s)". The class file is the
+% faculty's and is never edited, so the two labels are overridden here.
+\makeatletter
+\renewcommand{\@supervisorlabel}{Supervisor}
+\renewcommand{\@studentlabel}{Student}
+\makeatother
 
+% The English branch of the class leaves \contentsname at the default, which is
+% the bare word "Contents". A plain \renewcommand here would be undone: babel
+% applies \captionsenglish at \begin{document}. \addto is how the class itself
+% sets the Vietnamese captions, so it is used here too.
+\addto\captionsenglish{\renewcommand{\contentsname}{Table of Contents}}
+
+% The label carries the number and is set apart from the caption text, as
+% asked on 25/11: bold "Table 2.1", then the caption, with no colon between
+% them. The class loads the caption package already.
+\captionsetup{labelfont=bf,labelsep=space}
+
+\reporttype{Specialized Project}
+% The registered title, word for word. The parenthetical expansion is part of
+% it, and 36:25 of the meeting of 25/11 settled that the cover must match the
+% registration exactly.
+\title{FORMA: An AI-Powered Personal Training System\\on Mobile Devices\\(Form Observation and\\Real-time Multimodal Advisor)}
+\stumajor{Computer Science}
+\reporttime{December 2026}
+
+% The defence council, as the faculty portal lists it and as PROFILE.md
+% records it. One rule for the titles, which is the supervisor's instruction of
+% 25/11 that they be written correctly: the rank and the degree come before the
+% name, as they already do on the supervisor's own line. PGS. TS. is
+% Assoc. Prof. Dr. and ThS. is MEng. The class's own \defcouncil hook is used
+% and the class file itself is not touched.
+\defcouncil{Computer Science 4CC\par
+  {\mdseries
+    \begin{tabular}{@{}l@{\hspace{1em}}l@{}}
+      Assoc.~Prof.~Dr.~Vo Thi Ngoc Chau & -- Chair \\
+      MEng.~Pham Cong Thai & -- Secretary \\
+      MEng.~Tran Hong Tai & -- Member \\
+    \end{tabular}}}
 \supervisor{
   Assoc.~Prof.~Dr.~Quan Thanh Tho
 }
@@ -89,6 +230,15 @@
 \coverpage%
 
 \frontmatter%
+% Numbering by chapter starts here rather than at \mainmatter, so that a float
+% in the front matter is numbered 0.something. It has to come after
+% \frontmatter, which strips the chapter prefix from floats by default. The
+% chapter counter is 0 until the first chapter begins, and \counterwithin
+% resets the float counter at every chapter, so Chapter 1 still starts at 1.1.
+\counterwithin{equation}{chapter}
+\counterwithin{table}{chapter}
+\counterwithin{figure}{chapter}
+
 \include{chapters/front/declaration}
 \include{chapters/front/acknowledgements}
 \include{chapters/front/abstract}
@@ -99,23 +249,23 @@
 \listoffigures
 \clearpage
 \listoftables
+\clearpage
+\include{chapters/front/abbreviations}
 
 \mainmatter%
-\counterwithin{equation}{chapter}
-\counterwithin{table}{chapter}
-\counterwithin{figure}{chapter}
 
 \include{chapters/ch01-introduction-and-problem}
-\include{chapters/ch02-market-and-technology-survey}
+\include{chapters/ch02-background}
 \include{chapters/ch03-requirements}
-\include{chapters/ch04-design-decisions-and-justification}
+\include{chapters/ch04-design-decisions}
 \include{chapters/ch05-system-architecture}
 \include{chapters/ch06-movement-assessment-design}
 \include{chapters/ch07-detailed-design}
 \include{chapters/ch08-ui-ux-design}
-\include{chapters/ch09-proof-of-concept}
-\include{chapters/ch10-testing-and-evaluation}
-\include{chapters/ch11-project-management-and-conclusion}
+\include{chapters/ch09-implementation-and-results}
+\include{chapters/ch10-verification-and-test-design}
+\include{chapters/ch11-project-management}
+\include{chapters/ch12-conclusion}
 
 % Every entry in references.bib is now cited by marker in the prose, so
 % \nocite{*} currently adds nothing. It stays as a guard: if a later edit

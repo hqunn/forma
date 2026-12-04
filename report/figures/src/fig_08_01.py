@@ -1,72 +1,111 @@
 # -*- coding: utf-8 -*-
-"""Figure 9.1 - Screen flow."""
+"""Figure 8.1 - Screen flow across all seventeen screens.
+
+Four columns and six rows, because seventeen screens in two long rows need a
+canvas wide enough to set every screen name too small to read.
+
+The training path runs along the top row and turns down the fourth column.
+The history path and the account path hang off Home and off Settings, which
+is the arrangement 8.5 argues for: identity sits beside the flow and nothing
+on the training path passes through it.
+
+The two accented edges are the shortcuts. The rest of the drawing is the
+ordinary route.
+"""
 from kit import *
 
 NAME = "fig-8-1-screen-flow"
 
-BW, BH = 170, 70
+W, H = 640, 646
+
+BW, BH = 130, 66
+C1, C2, C3, C4 = 28, 172, 316, 460
+R1, R2, R3, R4, R5, R6 = 56, 148, 240, 332, 424, 516
+LLANE, RLANE, MLANE = 14, 614, 453
 
 
 def screen(x, y, sid, name, dark=False):
     out = box(x, y, BW, BH, cls="boxk" if dark else "boxp")
     c = WHITE if dark else INK
-    out += txt(x + BW / 2, y + 28, sid, "sb", "middle",
+    out += txt(x + BW / 2, y + 22, sid, "sb", "middle",
                fill="#9FD3DE" if dark else None)
-    out += txt(x + BW / 2, y + 50, name, "tb", "middle", fill=c if dark else None)
+    parts = name.split("|")
+    if len(parts) == 1:
+        out += txt(x + BW / 2, y + 46, parts[0], "tb", "middle",
+                   fill=c if dark else None)
+    else:
+        for i, p in enumerate(parts):
+            out += txt(x + BW / 2, y + 44 + i * 18, p, "tb", "middle",
+                       fill=c if dark else None)
     return out
 
 
 def build():
     b = ""
-    W, H = 1200, 630
 
-    train = [(60, "S1", "Home", False), (280, "S2", "Exercise selection", False),
-             (500, "S3", "Set-up", True), (720, "S4", "Live session", True),
-             (940, "S5", "Set summary", True)]
-    for x, sid, name, dark in train:
-        b += screen(x, 120, sid, name, dark)
-    for x in (230, 450, 670, 890):
-        b += line(x, 155, x + 50, 155, cls="ln")
-    b += txt(255, 146, "Start", "e", "middle")
+    # ------------------------------------------------- the training path ---
+    b += screen(C1, R1, "S10", "Camera|permission")
+    b += screen(C2, R1, "S1", "Home")
+    b += screen(C3, R1, "S2", "Exercise|selection")
+    b += screen(C4, R1, "S3", "Set-up", dark=True)
+    b += screen(C4, R2, "S4", "Live session", dark=True)
+    b += screen(C4, R3, "S5", "Set summary", dark=True)
+    b += screen(C3, R2, "S11", "Specification|error")
 
-    # S3 carries the guide, which opens over it and closes back onto it.
-    b += path("M500,180 H472 V218 H650 V194", cls="lnm", marker="am")
-    b += txt(660, 214, "How to do this - the guide, over the set-up screen", "e")
+    b += line(C1 + BW, R1 + 33, C2, R1 + 33)
+    b += line(C2 + BW, R1 + 33, C3, R1 + 33)
+    b += line(C3 + BW, R1 + 33, C4, R1 + 33)
+    b += line(C4 + BW / 2, R1 + BH, C4 + BW / 2, R2)
+    b += line(C4 + BW / 2, R2 + BH, C4 + BW / 2, R3)
+    b += line(C3 + BW / 2, R1 + BH, C3 + BW / 2, R2)
 
-    # after a set, the shortest path is back to the set-up screen
-    b += path("M1025,190 V252 H590 V194", cls="lna", marker="aa")
-    b += txt(800, 270, "Repeat set - straight back to set-up", "e", "middle")
+    # Back to set-up after a set: the common case, and the shortest route.
+    b += path(f"M {C4} {R3+33} H {MLANE} V {R1+46} H {C4}", cls="lna", marker="aa")
+    b += txt(C3 + BW, 274, "Repeat set", "sb", "end")
 
-    b += path("M1025,120 V66 H145 V116", cls="lnm", marker="am")
-    b += txt(580, 58, "Finish", "e", "middle")
+    # Finish: out of the set and back to Home.
+    b += path(f"M {C4+BW} {R3+33} H {RLANE} V 40 H {C2+BW/2} V {R1}",
+              cls="lnm", marker="am")
+    b += txt(RLANE - 14, 34, "Finish", "s", "end")
 
-    hist = [(280, "S6", "Session history"), (500, "S7", "Session detail"),
-            (720, "S8", "Fault detail")]
-    for x, sid, name in hist:
-        b += screen(x, 380, sid, name)
-    for x in (450, 670):
-        b += line(x, 415, x + 50, 415, cls="ln")
+    # ------------------------------------------------- history and detail ---
+    b += screen(C1, R4, "S6", "Session|history")
+    b += screen(C2, R4, "S7", "Session detail")
+    b += screen(C3, R4, "S8", "Fault detail")
+    b += line(C1 + BW, R4 + 33, C2, R4 + 33)
+    b += line(C2 + BW, R4 + 33, C3, R4 + 33)
 
-    b += screen(60, 380, "S9", "Settings")
-    b += line(110, 190, 110, 380, cls="lnm", marker="am")
-    b += txt(122, 300, "Settings", "e")
-
-    b += path("M230,165 H254 V415 H278", cls="lnm", marker="am")
-    b += txt(262, 356, "History", "e")
+    b += path(f"M 190 {R1+BH} V 312 H {C1+BW/2} V {R4}", cls="lnm", marker="am")
+    b += txt(182, 270, "History", "s", "end")
 
     # Home opens the last set directly. The list is for everything else.
-    b += path("M190,190 V330 H585 V376", cls="lna", marker="aa")
-    b += txt(600, 326, "Last session - straight to the set just finished", "e")
+    b += line(237, R1 + BH, 237, R4, cls="lna", marker="aa")
+    b += txt(249, 270, "Last session", "sb")
 
-    b += txt(60, 500, "S3 to S5 are the training path:", "tb")
-    b += txt(336, 500,
-             "a dark surface, read in the upper half of the display from across a room. "
-             "The rest are ordinary light screens used at arm's length.", "s")
+    # ------------------------------------------------------ the account ---
+    b += screen(C1, R5, "S9", "Settings")
+    b += screen(C2, R5, "S12", "Welcome")
+    b += screen(C3, R5, "S13", "Sign in")
+    b += screen(C4, R5, "S14", "Create|account")
+    b += screen(C1, R6, "S17", "Account")
+    b += screen(C3, R6, "S15", "Forgot|password")
+    b += screen(C4, R6, "S16", "Set a new|password")
 
-    b += txt(60, 560,
-             "Every route into a set passes through S3, which advises on framing without "
-             "blocking. After a set the shortest path is back to S3 rather than", "cap")
-    b += txt(60, 582,
-             "Home, because the common case is another set of the same exercise and the "
-             "user is still across the room. Home opens the last set in one tap.", "cap")
+    b += path(f"M 210 {R1+BH} V 136 H {LLANE} V {R5+33} H {C1}",
+              cls="lnm", marker="am")
+    b += txt(22, 270, "Settings", "s")
+
+    b += line(C1 + BW, R5 + 33, C2, R5 + 33)
+    b += line(C2 + BW, R5 + 33, C3, R5 + 33)
+    b += path(f"M {C2+BW} {R5+16} V 408 H {C4+BW/2} V {R5}", cls="ln")
+    b += line(C3 + BW / 2, R5 + BH, C3 + BW / 2, R6)
+    b += line(C3 + BW, R6 + 33, C4, R6 + 33)
+    b += line(C1 + BW / 2, R5 + BH, C1 + BW / 2, R6)
+    b += txt(C1 + BW / 2 + 10, R5 + BH + 20, "signed in", "s")
+
+    # -------------------------------------------------------- the notes ---
+    b += txt(14, 606, "S3 to S5 are the training path: a dark surface, read in "
+             "the upper half of the display from", "e")
+    b += txt(14, 626, "across a room. The guide opens over S3 and closes back "
+             "onto it. Every other screen is light.", "e")
     return svg(W, H, b)

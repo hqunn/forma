@@ -2,13 +2,25 @@
 """Figure 3.2 - Use-case diagram, Module 2: History and profile.
 
 The subject is again the mobile application, so the server appears as a
-secondary actor. Only two of the five use cases reach it, which is what
-offline-first means stated in notation rather than in prose.
+secondary actor. Only three of the six use cases reach it, which is what
+offline-first means stated in notation and not in prose.
+
+Two of those three have no edge to the trainee at all. Synchronisation and
+the arrival of a new exercise are started by the application when it finds a
+connection, and a use case nobody triggers by hand should not be drawn with a
+line to a person.
 """
 from kit import *
 
 NAME = "fig-3-2-use-case-module-2"
-RX, RY = 114, 41
+
+W, H = 640, 720
+RX, RY = 96, 38
+
+MX, MY, MW, MH = 108, 60, 394, 624
+AX, AY = 56, 376
+CX = 305
+SX, SY, SW, SH = 516, 340, 116, 72
 
 
 def oval(c, uid, a, b=None):
@@ -24,43 +36,34 @@ def oval(c, uid, a, b=None):
 
 
 def build():
-    W, H = 1000, 724
     b = ""
 
-    b += '  <rect x="250" y="64" width="500" height="590" rx="8" class="reg"/>\n'
-    b += txt(500, 92, "FORMA mobile application", "h", "middle")
-    b += txt(500, 112, "Module 2: History and profile", "s", "middle")
+    b += (f'  <rect x="{MX}" y="{MY}" width="{MW}" height="{MH}" rx="8" '
+          f'class="reg"/>\n')
+    b += txt(CX, MY + 28, "Module 2: History and profile", "h", "middle")
 
-    UC06 = (500, 172)
-    UC07 = (500, 280)
-    UC08 = (500, 388)
-    UC09 = (500, 496)
-    UC10 = (500, 604)
+    UC06 = (CX, 146)
+    UC07 = (CX, 238)
+    UC08 = (CX, 330)
+    UC09 = (CX, 422)
+    UC10 = (CX, 514)
+    UC11 = (CX, 606)
 
-    ax, ay = 130, 388
-    b += actor(ax, 348, "")
-    b += txt(ax, 458, "Trainee", "tb", "middle")
+    b += actor(AX, AY - 30, "Trainee")
 
-    sx, sy, sw, sh = 800, 350, 160, 76
-    b += f'  <rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="3" class="boxp"/>\n'
-    b += txt(sx + sw / 2, sy + 30, "«actor»", "s", "middle")
-    b += txt(sx + sw / 2, sy + 54, "FORMA server", "tb", "middle")
+    b += f'  <rect x="{SX}" y="{SY}" width="{SW}" height="{SH}" rx="3" class="boxp"/>\n'
+    b += txt(SX + SW / 2, SY + 28, "«actor»", "s", "middle")
+    b += txt(SX + SW / 2, SY + 52, "FORMA server", "tb", "middle")
 
     for c in (UC06, UC07, UC08, UC09):
-        b += assoc(ax, ay, c[0], c[1], RX, RY)
-    for c in (UC06, UC10):
-        b += assoc(sx, sy + sh / 2, c[0], c[1], RX, RY)
+        b += assoc(AX, AY, c[0], c[1], RX, RY)
+    for c in (UC06, UC10, UC11):
+        b += assoc(SX, SY + SH / 2, c[0], c[1], RX, RY)
 
     b += oval(UC06, "UC-06", "Sign in or", "create an account")
-    b += oval(UC07, "UC-07", "Browse session history")
-    b += oval(UC08, "UC-08", "View a session in detail")
+    b += oval(UC07, "UC-07", "Browse session", "history")
+    b += oval(UC08, "UC-08", "View a session", "in detail")
     b += oval(UC09, "UC-09", "Delete a session")
     b += oval(UC10, "UC-10", "Synchronise with", "the profile")
-
-    b += txt(250, 686,
-             "The server is drawn as a classifier with the «actor» keyword "
-             "because the subject of the diagram is the application, not the whole", "cap")
-    b += txt(250, 704,
-             "product. UC-07 to UC-09 reach no actor but the trainee: history is "
-             "readable, and deletable, with no account and no connection.", "cap")
+    b += oval(UC11, "UC-11", "Receive a new", "exercise")
     return svg(W, H, b)

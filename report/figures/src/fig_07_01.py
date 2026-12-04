@@ -6,124 +6,100 @@ claim: every type that decides anything about the movement is on the left,
 where no Android type can be referenced, and the right holds only conversion,
 sequencing and timing. The single edge between the modules points right to
 left, which is the direction the build permits.
+
+The boxes carry names and no member lists. Tables 7.1 to 7.3 beside the
+figure give every type its role in a sentence, so printing the signatures
+twice bought nothing and cost the width that made the drawing readable.
+The three groups in the drawing are the three tables, in order.
 """
 from kit import *
 
 NAME = "fig-7-1-classes"
 
-W, H = 1180, 870
+W, H = 640, 566
+
+AFX, AFW = 16, 396          # the assessment frame
+CAX, CBX, CW = 32, 232, 172  # its two columns
+PFX, PFW = 440, 184         # the app frame
+PCX, PCW = 456, 156
+FY, FH = 56, 448
 
 
 def build():
     boxes, edges = [], ""
 
-    def put(x, y, w, name, rows, stereo=None):
-        svg_, h = uml_class(x, y, w, name, stereo=stereo, rows=rows)
+    def put(x, y, w, name, stereo=None):
+        svg_, h = uml_class(x, y, w, name, stereo=stereo, rows=None)
         boxes.append(svg_)
         return (x, y, w, h)
 
-    def mid(p):
-        return p[0] + p[2] / 2, p[1] + p[3] / 2
+    def cx(p):
+        return p[0] + p[2] / 2
 
     def down(a, bb, cls="ln"):
-        return line(mid(a)[0], a[1] + a[3], mid(bb)[0], bb[1], cls=cls)
+        return line(cx(a), a[1] + a[3], cx(bb), bb[1], cls=cls)
 
-    def right(a, bb, y, cls="ln"):
-        return line(a[0] + a[2], y, bb[0], y, cls=cls)
+    # ------------------------------------------------------- the frames ---
+    b = f'  <rect x="{AFX}" y="{FY}" width="{AFW}" height="{FH}" rx="8" class="reg"/>\n'
+    b += txt(CAX, 84, "assessment", "h")
+    b += txt(CAX, 104, "Plain Kotlin. No Android type is reachable.", "s")
+    b += f'  <rect x="{PFX}" y="{FY}" width="{PFW}" height="{FH}" rx="8" class="reg"/>\n'
+    b += txt(PCX, 84, "app", "h")
+    b += txt(PCX, 104, "Android. Judges nothing.", "s")
 
-    def left(a, bb, y, cls="ln"):
-        return line(a[0], y, bb[0] + bb[2], y, cls=cls)
+    b += txt(CAX, 140, "the specification", "sb")
+    b += txt(CBX, 140, "the live assessment", "sb")
+    b += txt(PCX, 140, "the client", "sb")
 
-    # Module frames.
-    frames = '  <rect x="36" y="56" width="600" height="776" rx="8" class="reg"/>\n'
-    frames += txt(60, 84, "assessment", "h")
-    frames += txt(60, 104, "Kotlin JVM. No Android type is reachable from here.", "s")
-    frames += '  <rect x="668" y="56" width="476" height="776" rx="8" class="reg"/>\n'
-    frames += txt(692, 84, "app", "h")
-    frames += txt(692, 104, "Android. Converts, sequences and times. Judges nothing.", "s")
+    # ------------------------------------- assessment, the specification ---
+    SPEC = put(CAX, 149, CW, "ExerciseSpec", stereo="data")
+    LOAD = put(CAX, 217, CW, "SpecLoader", stereo="object")
+    MEAS = put(CAX, 285, CW, "Measurements", stereo="object")
+    LAND = put(CAX, 353, CW, "Landmarks", stereo="object")
 
-    # Assessment, left column: the specification as loaded.
-    SPEC = put(60, 132, 262, "ExerciseSpec", [
-        "landmarks, phases", "repDriver, smoothing",
-        "faults, cues, trigger", "framing, excludedFaults",
-    ], stereo="data")
-    LOAD = put(60, 316, 262, "SpecLoader", [
-        "load(text): ExerciseSpec", "11 validation rules",
-    ], stereo="object")
-    MEAS = put(60, 452, 262, "Measurements", [
-        "evaluate(m, frame): Double?", "explain(m, frame)",
-        "eight functions",
-    ], stereo="object")
-    LAND = put(60, 620, 262, "Landmarks", [
-        "indexOf(name): Int", "mirror(name): String",
-    ], stereo="object")
+    # ------------------------------------ assessment, the live assessment ---
+    SESS = put(CBX, 158, CW, "AssessmentSession")
+    SEG = put(CBX, 226, CW, "Segmenter")
+    EVAL = put(CBX, 294, CW, "FaultEvaluator")
+    TRIG = put(CBX, 362, CW, "TriggerPolicy")
+    CAL = put(CBX, 416, CW, "RepOutcome", stereo="data")
 
-    # Assessment, right column: the per-set machinery.
-    SESS = put(356, 132, 262, "AssessmentSession", [
-        "onFrame(frame): SessionUpdate", "framingSatisfied(frame)",
-        "startNewSet()", "faultLog",
-    ])
-    SEG = put(356, 300, 262, "Segmenter", [
-        "onFrame(value, t)", ": SegmentUpdate",
-    ])
-    EVAL = put(356, 420, 262, "FaultEvaluator", [
-        "onFrame(frame, phase)", ": List<RaisedFault>",
-    ])
-    TRIG = put(356, 540, 262, "TriggerPolicy", [
-        "select(raised, now, conf)", ": SpokenCue?", "suppressed",
-    ])
-    CAL = put(356, 690, 262, "RepOutcome", [
-        "rep, extremes", "raised: Set<String>",
-    ], stereo="data")
-
-    # The Android module.
-    VM = put(692, 132, 262, "SessionViewModel", [
-        "begin(context, spec)", "onFrame(bitmap, rotation)",
-        "startSet() / endSet()", "state: AppState",
-    ])
-    ENG = put(692, 316, 262, "PoseEngine", [
-        "submit(bitmap, t, rotation)", "close()",
-    ])
-    ADA = put(692, 436, 262, "FrameAdapter", [
-        "fromReadings(...): Frame", "letterbox(), unpad()",
-    ], stereo="object")
-    CUE = put(692, 596, 262, "CuePlayer", [
-        "preload(assets)", "play(asset): Long?",
-    ])
-    NAR = put(692, 716, 262, "Narrator, StageTones", [
-        "say(asset): Boolean", "framed(), ready(), ...",
-    ])
+    # ---------------------------------------------------------- the app ---
+    VM = put(PCX, 158, PCW, "SessionViewModel")
+    ENG = put(PCX, 212, PCW, "PoseEngine")
+    ADA = put(PCX, 266, PCW, "FrameAdapter", stereo="object")
+    boxes.append(txt(PCX, 344, "audio output", "sb"))
+    put(PCX, 354, PCW, "CuePlayer")
+    put(PCX, 402, PCW, "Narrator")
+    put(PCX, 450, PCW, "StageTones")
 
     # What one frame does inside the assessment module, in order.
     edges += down(SESS, SEG)
     edges += down(SEG, EVAL)
     edges += down(EVAL, TRIG)
 
-    # What those four read.
-    edges += right(SPEC, SESS, 180, cls="lnd")
-    edges += right(LOAD, SEG, 346, cls="lnd")
-    edges += right(MEAS, EVAL, 482, cls="lnd")
-    edges += line(mid(LAND)[0], LAND[1], mid(MEAS)[0], MEAS[1] + MEAS[3], cls="lnd")
+    # What those four read. Each pair shares a centre line.
+    for a, c in ((SPEC, SESS), (LOAD, SEG), (MEAS, EVAL), (LAND, TRIG)):
+        y = c[1] + c[3] / 2
+        edges += line(a[0] + a[2], y, c[0], y, cls="lnd")
+    edges += line(cx(LAND), LAND[1], cx(MEAS), MEAS[1] + MEAS[3], cls="lnd")
+
+    # The session emits one of these at every closing boundary, so the edge
+    # leaves the session and not the policy above it.
+    edges += path(f"M {CBX} 186 L 216 186 L 216 442 L {CBX} 442", cls="lnd")
 
     # Sequencing inside the Android module.
     edges += down(VM, ENG)
     edges += down(ENG, ADA)
-    edges += down(ADA, CUE)
-    edges += down(CUE, NAR)
 
     # The one edge between the modules, pointing from the dependent module to
     # the one it depends on, which is right to left. There is no edge in the
     # other direction: nothing in assessment can name an Android type.
-    edges += left(VM, SESS, 180, cls="lnd")
-    edges += txt(652, 170, "uses", "s", "middle")
+    edges += line(PCX, 175, CBX + CW, 175, cls="lnd")
+    edges += txt(AFX, 530,
+                 "The one edge between the modules points left: the client "
+                 "uses the library,", "e")
+    edges += txt(AFX, 548, "and nothing in the library can name an Android "
+                 "type.", "e")
 
-    # The session emits one of these at every closing boundary.
-    edges += line(mid(SESS)[0], SESS[1] + SESS[3], mid(CAL)[0], CAL[1], cls="lnd")
-
-    b = frames + edges + "".join(boxes)
-    b += txt(590, 856,
-             "Solid: what one frame does, in the order drawn.  Dashed: uses.  "
-             "Both edges crossing the module boundary point left, and the "
-             "build makes the reverse impossible.",
-             "cap", "middle")
-    return svg(W, H, b)
+    return svg(W, H, b + edges + "".join(boxes))

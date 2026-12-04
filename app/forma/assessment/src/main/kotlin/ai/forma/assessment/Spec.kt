@@ -61,7 +61,7 @@ data class Provenance(
 ) {
     val taxonomySourced get() = status == "taxonomy_confirmed" || status == "confirmed"
 
-    /** Chapter 11.3: only a fully confirmed fault contributes to a headline result. */
+    /** 6.4.2: only a fully confirmed fault contributes to a headline result. */
     val reportableAsHeadline get() = status == "confirmed"
 
     companion object {

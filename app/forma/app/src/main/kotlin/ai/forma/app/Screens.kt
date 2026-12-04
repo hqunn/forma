@@ -17,6 +17,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -225,6 +226,26 @@ fun SetupOverlay(
                 if (state.framingOk) "You are in frame" else state.message,
                 color = T.ink900, fontSize = Type.subhead, fontWeight = Type.semi,
             )
+        }
+
+        // The one failure the application cannot see from inside itself. A
+        // muted phone produces a set in which every indicator is correct and
+        // nothing is heard, so both causes are read from the platform and
+        // reported here. It never blocks start.
+        val audio = AudioReadiness.warning(LocalContext.current)
+        if (audio != null) {
+            Spacer(Modifier.height(T.s2))
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .background(T.warn, T.rS)
+                    .padding(T.s3),
+            ) {
+                Text(
+                    audio,
+                    color = T.ink900, fontSize = Type.bodySm, fontWeight = Type.semi,
+                )
+            }
         }
 
         Spacer(Modifier.height(T.s4))

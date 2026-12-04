@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 470" width="640" height="470">
+  <style>
+  text { font-family: Segoe UI, Calibri, Helvetica Neue, Arial, sans-serif; fill: #16323D; }
+  .t    { font-size: 16px; }
+  .tb   { font-size: 16px; font-weight: 600; }
+  .s    { font-size: 14px; fill: #4A646F; }
+  .sb   { font-size: 14px; font-weight: 600; fill: #4A646F; }
+  .e    { font-size: 14px; fill: #4A646F; }
+  .h    { font-size: 18px; font-weight: 600; }
+  .m    { font-family: Consolas, DejaVu Sans Mono, Courier New, monospace; font-size: 13.5px; }
+  .mb   { font-family: Consolas, DejaVu Sans Mono, Courier New, monospace; font-size: 13.5px; font-weight: 600; }
+  .cap  { font-size: 14px; fill: #4A646F; font-style: italic; }
+  .box  { fill: #F2F7F9;  stroke: #16323D;    stroke-width: 1.4; }
+  .boxw { fill: #FDF0EB;  stroke: #E8663C;  stroke-width: 1.4; }
+  .boxp { fill: #FFFFFF; stroke: #16323D;    stroke-width: 1.4; }
+  .boxq { fill: #FFFFFF; stroke: #C7D6DC;   stroke-width: 1.4; }
+  .boxd { fill: none;    stroke: #4A646F;  stroke-width: 1.2; stroke-dasharray: 5 4; }
+  .boxk { fill: #16323D;   stroke: #16323D;    stroke-width: 1.4; }
+  .reg  { fill: none;    stroke: #C7D6DC;   stroke-width: 1.2; }
+  .ln   { stroke: #16323D;   stroke-width: 1.4; fill: none; }
+  .lnm  { stroke: #4A646F; stroke-width: 1.2; fill: none; }
+  .lnh  { stroke: #C7D6DC;  stroke-width: 1.2; fill: none; }
+  .lna  { stroke: #E8663C; stroke-width: 1.6; fill: none; }
+  .lnd  { stroke: #4A646F; stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+  .life { stroke: #C7D6DC;  stroke-width: 1.2; stroke-dasharray: 4 4; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#16323D"/></marker>
+    <marker id="am" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#4A646F"/></marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#E8663C"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0.5,0.8 L10,5 L0.5,9.2" fill="none" stroke="#4A646F" stroke-width="1.5"/></marker>
+    <marker id="tri" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0.5,0.6 L10,5 L0.5,9.4 z" fill="#FFFFFF" stroke="#16323D" stroke-width="1.2"/></marker>
+  </defs>
+  <rect x="0" y="0" width="640" height="470" fill="#FFFFFF"/>
+  <text x="16" y="42" class="tb" text-anchor="start">Frames per second</text>
+  <line x1="72" y1="392.0" x2="612" y2="392.0" class="lnh"/>
+  <text x="62" y="396.0" class="s" text-anchor="end">20</text>
+  <line x1="72" y1="337.5" x2="612" y2="337.5" class="lnh"/>
+  <text x="62" y="341.5" class="s" text-anchor="end">22</text>
+  <line x1="72" y1="282.9" x2="612" y2="282.9" class="lnh"/>
+  <text x="62" y="286.9" class="s" text-anchor="end">24</text>
+  <line x1="72" y1="228.4" x2="612" y2="228.4" class="lnh"/>
+  <text x="62" y="232.4" class="s" text-anchor="end">26</text>
+  <line x1="72" y1="173.8" x2="612" y2="173.8" class="lnh"/>
+  <text x="62" y="177.8" class="s" text-anchor="end">28</text>
+  <line x1="72" y1="119.3" x2="612" y2="119.3" class="lnh"/>
+  <text x="62" y="123.3" class="s" text-anchor="end">30</text>
+  <line x1="72" y1="92" x2="72" y2="392" class="lnh"/>
+  <line x1="72" y1="392" x2="612" y2="392" class="lnh"/>
+  <rect x="72" y="337.5" width="540" height="54.5" fill="#FDF0EB" opacity="0.75"/>
+  <line x1="72" y1="337.5" x2="612" y2="337.5" class="lna" stroke-dasharray="6 4"/>
+  <text x="608" y="328.5" class="sb" text-anchor="end" style="fill:#E8663C">NFR-P2 floor, 22 fps</text>
+  <text x="86" y="363.45454545454544" class="s" text-anchor="start" style="fill:#E8663C">below the requirement</text>
+  <polyline points="72.0,123.9 100.4,125.5 128.8,127.5 157.3,129.4 185.7,219.4 214.1,229.2 242.5,215.5 270.9,249.4 299.4,215.5 327.8,222.1 356.2,233.8 384.6,226.5 413.1,255.6 441.5,250.2 469.9,215.5 498.3,250.2 526.7,240.1 555.2,221.0 583.6,238.5 612.0,253.7" fill="none" class="ln" stroke="#2E7D8F" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="72.0" cy="123.9" r="4.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="100.4" cy="125.5" r="4.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="128.8" cy="127.5" r="4.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="157.3" cy="129.4" r="4.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="185.7" cy="219.4" r="4.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="214.1" cy="229.2" r="4.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="242.5" cy="215.5" r="4.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="270.9" cy="249.4" r="4.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="299.4" cy="215.5" r="4.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="327.8" cy="222.1" r="4.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="356.2" cy="233.8" r="4.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="384.6" cy="226.5" r="4.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="413.1" cy="255.6" r="4.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="441.5" cy="250.2" r="4.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="469.9" cy="215.5" r="4.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="498.3" cy="250.2" r="4.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="526.7" cy="240.1" r="4.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="555.2" cy="221.0" r="4.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="583.6" cy="238.5" r="4.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <circle cx="612.0" cy="253.7" r="4.0" fill="#FFFFFF" stroke="#2E7D8F" stroke-width="1.6"/>
+  <text x="76.0" y="109.90909090909093" class="sb" text-anchor="start" style="fill:#2E7D8F">29.83</text>
+  <circle cx="413.1" cy="255.6" r="5.4" fill="#E8663C" stroke="#E8663C" stroke-width="1.6"/>
+  <text x="413.05263157894734" y="285.6363636363636" class="sb" text-anchor="middle" style="fill:#E8663C">25.00, the lowest</text>
+  <text x="413.05263157894734" y="303.6363636363636" class="sb" text-anchor="middle" style="fill:#E8663C">of twenty windows</text>
+  <text x="72.0" y="412" class="s" text-anchor="middle">0</text>
+  <text x="185.7" y="412" class="s" text-anchor="middle">120</text>
+  <text x="299.4" y="412" class="s" text-anchor="middle">240</text>
+  <text x="413.1" y="412" class="s" text-anchor="middle">360</text>
+  <text x="526.7" y="412" class="s" text-anchor="middle">480</text>
+  <text x="342.0" y="444" class="s" text-anchor="middle">Elapsed seconds</text>
+  <line x1="72.0" y1="78" x2="166.73684210526318" y2="78" class="lnm"/>
+  <text x="119.36842105263159" y="70" class="s" text-anchor="middle">at the camera ceiling</text>
+  <line x1="185.68421052631578" y1="78" x2="612.0" y2="78" class="lnm"/>
+  <text x="398.8421052631579" y="70" class="s" text-anchor="middle">throttled, and stable for eight minutes</text>
+
+</svg>

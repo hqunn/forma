@@ -6,7 +6,7 @@ import android.media.ToneGenerator
 /**
  * Short tones for the stages before the set starts.
  *
- * The interface is on a phone two to four metres away, and 1.3.1 asks the
+ * The interface is on a phone two to four metres away, and 8.1 asks the
  * user to stand side on to it. From there a 12sp status line is not
  * readable, so an application that reports framing and calibration only on
  * screen is reporting them to nobody. The benchmark harness hit this first

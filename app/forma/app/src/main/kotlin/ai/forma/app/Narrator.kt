@@ -5,9 +5,9 @@ import android.os.SystemClock
 /**
  * Speaks the stages before a set.
  *
- * Chapter 1.3.1 puts the user two to four metres from the phone and side on
- * to it, and 4.1 points the rear cameras at them, which puts the display
- * face the other way. Before a set, speech is not an addition to the
+ * 8.1 puts the trainee two to four metres from the phone and side on to it,
+ * and the rear camera is the one pointed at them, which leaves the display
+ * facing the other way. Before a set, speech is not an addition to the
  * interface. It is the whole of it, and this class is the only thing standing
  * between a stage change and a user who has no idea it happened.
  *

@@ -9,7 +9,7 @@ import kotlin.math.sin
  * A fixture, not a recording. Its job is to exercise the rules against
  * geometry whose answer is known in advance, which is what a recorded clip
  * cannot give: on a real clip the ground truth is a human judgement, and
- * Chapter 11.4 is about how to obtain one honestly. These frames establish
+ * 10.4 is about how to obtain one honestly. These frames establish
  * that the rules compute what they claim to compute, nothing more.
  *
  * Sagittal view, subject facing +x. Normalised image coordinates, y downward.

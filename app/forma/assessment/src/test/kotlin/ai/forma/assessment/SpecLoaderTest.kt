@@ -46,7 +46,7 @@ class SpecLoaderTest {
     }
 
     /**
-     * The claim in Chapter 7.1 and 11.5, as an assertion rather than a
+     * The claim in 2.2.7 and 6.4.2, as an assertion rather than a
      * sentence. If a specification is edited so that the count changes, this
      * fails and the report is corrected with it.
      */
@@ -82,7 +82,7 @@ class SpecLoaderTest {
     }
 
     /**
-     * Also from 11.5, and the cleanest finding of the taxonomy search: every
+     * Also from 6.4.2, and the cleanest finding of the taxonomy search: every
      * source located establishes *that* a deviation is a fault and gives an
      * observable criterion, and not one gives the quantity at which it
      * begins. Nothing may therefore be reported as a headline result yet.
