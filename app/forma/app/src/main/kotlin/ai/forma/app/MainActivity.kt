@@ -207,6 +207,12 @@ private fun FormaApp(executor: ExecutorService) {
                     backLabel = if (detailFrom == Place.HOME) "Home" else "History",
                     onBack = { place = detailFrom },
                     onFault = { openFault = it; place = Place.FAULT },
+                    onDelete = { SessionStore.delete(context, it) },
+                    onDeleted = {
+                        openRecord = null
+                        refresh()
+                        place = detailFrom
+                    },
                 )
             }
         }

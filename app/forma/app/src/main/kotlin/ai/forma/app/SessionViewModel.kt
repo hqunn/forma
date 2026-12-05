@@ -423,6 +423,12 @@ class SessionViewModel : ViewModel() {
             val dir = File(ctx.getExternalFilesDir(null), "sets")
             dir.mkdirs()
             val stamp = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())
+            // FR-16 needs an identifier the server did not invent, so it is
+            // minted here. The file name resolves only to the second and two
+            // sets ending in the same second would collide on it; this does
+            // not. 7.5 carries the field and 7.6.4 fills it in for records
+            // written before it existed.
+            val recordId = SessionStore.newRecordId()
 
             val rows = latencies.joinToString(",\n") { l ->
                 "    {\"code\": \"" + l.code + "\"" +
@@ -472,6 +478,7 @@ class SessionViewModel : ViewModel() {
 
             File(dir, "set-" + stamp + ".json").writeText(
                 "{\n" +
+                    "  \"record_id\": \"" + recordId + "\",\n" +
                     "  \"written\": \"" + stamp + "\",\n" +
                     "  \"started_at\": \"" + setStartedAt + "\",\n" +
                     "  \"ended_at\": \"" + stamp + "\",\n" +

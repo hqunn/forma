@@ -17,6 +17,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -609,7 +613,17 @@ fun DetailScreen(
     backLabel: String,
     onBack: () -> Unit,
     onFault: (FaultSpec) -> Unit,
+    /**
+     * Remove this set, reporting whether it is gone. FR-15 AC2 turns on the
+     * answer: where it is false the set is still there and the screen says
+     * so instead of leaving a list with a row that no longer opens.
+     */
+    onDelete: (SetRecord) -> Boolean = { false },
+    /** Where to go once the set is gone, which is the list it came from. */
+    onDeleted: () -> Unit = {},
 ) = Page {
+    var confirming by remember(record.file) { mutableStateOf(false) }
+    var failed by remember(record.file) { mutableStateOf(false) }
     BackRow(backLabel, onClick = onBack)
     Text(record.exercise, color = T.ink900, fontSize = Type.heading, fontWeight = Type.bold)
     Text(prettyDay(record.day) + ", " + record.clock,
@@ -694,6 +708,40 @@ fun DetailScreen(
         }
     }
 
+    // FR-15. A set is one file and removing it needs nothing but the device,
+    // so the control sits with the set rather than behind an account. The
+    // confirmation is here because the action cannot be undone: there is one
+    // copy of a record in this phase and no server holding a second.
+    Spacer(Modifier.padding(top = T.s2))
+
+    if (failed) {
+        NoteBox(
+            "The set is still here",
+            "It could not be removed, so nothing has changed and the set " +
+                "stays in the list.",
+            accent = T.fault,
+        )
+    }
+
+    if (confirming) {
+        Card(border = T.fault) {
+            Column(verticalArrangement = Arrangement.spacedBy(T.s3)) {
+                SectionLabel("Delete this set", T.fault)
+                Text(
+                    "The set and everything measured in it go, and this " +
+                        "cannot be undone.",
+                    color = T.ink700, fontSize = Type.bodySm, lineHeight = 24.sp,
+                )
+                PrimaryButton("Delete") {
+                    confirming = false
+                    if (onDelete(record)) onDeleted() else failed = true
+                }
+                SecondaryButton("Keep it") { confirming = false }
+            }
+        }
+    } else {
+        SecondaryButton("Delete this set") { failed = false; confirming = true }
+    }
 }
 
 // ------------------------------------------------------ S8 Fault detail

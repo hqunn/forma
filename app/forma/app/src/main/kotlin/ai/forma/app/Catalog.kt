@@ -7,6 +7,7 @@ import ai.forma.assessment.SpecLoader
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.util.UUID
 
 /**
  * What the exercise list and the settings screen show.
@@ -164,6 +165,12 @@ object Catalog {
 /** One completed set, as it was written to disk when the set ended. */
 data class SetRecord(
     val file: String,
+    /**
+     * The record's own identity, minted on the device when the set was
+     * written. Empty on a record written before the field existed, which is
+     * the case 7.6.4's migration mints one for.
+     */
+    val recordId: String,
     val written: String,
     val exercise: String,
     val specId: String,
@@ -212,16 +219,63 @@ private fun fmt1(v: Double) = String.format(java.util.Locale.US, "%.1f", v)
  */
 object SessionStore {
 
+    /** Where the sets live, which is the one place this object writes. */
+    fun dir(context: Context): File = File(context.getExternalFilesDir(null), "sets")
+
+    /**
+     * A new record's identity.
+     *
+     * FR-16 requires an identifier the server did not invent, so it is minted
+     * where the record is written. 7.5 carries the field and 7.6.4 describes
+     * the one pass that fills it in for records written before it existed.
+     */
+    fun newRecordId(): String = UUID.randomUUID().toString()
+
     fun all(context: Context): List<SetRecord> {
-        val dir = File(context.getExternalFilesDir(null), "sets")
-        val files = dir.listFiles { f -> f.name.endsWith(".json") } ?: return emptyList()
+        val files = dir(context).listFiles { f -> f.name.endsWith(".json") } ?: return emptyList()
         return files.sortedByDescending { it.name }.mapNotNull { parse(it) }
     }
 
     fun latest(context: Context): SetRecord? = all(context).firstOrNull()
 
-    private fun parse(f: File): SetRecord? = try {
-        val o = JSONObject(f.readText())
+    /**
+     * Remove one set from the device. FR-15.
+     *
+     * Returns whether the record is gone, which is what FR-15 AC1 requires
+     * the interface to report on. A false return is FR-15 AC2's case: the
+     * caller says so and the set stays listed, because it is still there.
+     *
+     * The name is checked rather than trusted. It arrives from a record this
+     * object itself read out of [dir], so a separator in it cannot happen by
+     * accident, and a delete that walks out of the directory on the day it
+     * does is not a failure worth risking for the one line it saves.
+     */
+    fun delete(dir: File, fileName: String): Boolean {
+        if (fileName.isEmpty() ||
+            fileName.contains('/') ||
+            fileName.contains('\\') ||
+            fileName == "." ||
+            fileName == ".."
+        ) return false
+        val f = File(dir, fileName)
+        return try {
+            if (!f.exists()) false else f.delete()
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    fun delete(context: Context, record: SetRecord): Boolean =
+        delete(dir(context), record.file)
+
+    private fun parse(f: File): SetRecord? = parse(f.readText(), f.name)
+
+    /**
+     * One record from the text of its file, separated from the file itself so
+     * that what the reader does with a field can be tested without a device.
+     */
+    fun parse(text: String, fileName: String): SetRecord? = try {
+        val o = JSONObject(text)
 
         val faultCounts = mutableMapOf<String, Int>()
         val reps = o.optJSONArray("reps_detail") ?: JSONArray()
@@ -241,7 +295,8 @@ object SessionStore {
         }
 
         SetRecord(
-            file = f.name,
+            file = fileName,
+            recordId = o.optString("record_id"),
             written = o.optString("written"),
             exercise = o.optString("exercise", "-"),
             specId = o.optString("spec_id"),
